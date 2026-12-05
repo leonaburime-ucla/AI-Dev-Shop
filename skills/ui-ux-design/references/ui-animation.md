@@ -96,6 +96,17 @@ micro-interaction recipes. It does not restate what siblings own:
   phones and short viewports with the touch-scroll check in `ui-loop.md` (section 7) and
   `chrome-mobile-test-matrix.md`.
 
+### Phones Keep The Motion
+
+- Never switch an effect off just because the screen is narrow or the device is touch.
+  Small screens get their own version of the effect, not a static fallback. Only
+  reduced motion turns motion off.
+- Rework what does not fit: a wide 3D carousel becomes a vertical or single-row one, a
+  hover effect plays on scroll-into-view or tap, a pointer trail plays along a scripted
+  path when the section enters view.
+- Never hand-roll a width gate (`min-width: 1024px` in JS or CSS) that drops an effect
+  to a plain list. A gate may swap variants; it never removes motion.
+
 ### Reduced Motion
 
 The baseline is `ui-loop.md`. Animation-specific rules:
