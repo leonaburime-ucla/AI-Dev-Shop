@@ -1,4 +1,5 @@
 ---
+standalone: true
 name: context-engineering
 version: 1.0.0
 last_updated: 2026-02-22
@@ -34,8 +35,11 @@ Do not load everything at once. Load information only when it is relevant to the
 **Level 2 — Task context**: The active spec, relevant architecture constraints, current test certification. Loaded when the task begins.
 **Level 3 — Deep reference**: Architecture pattern details, project memory entries, security checklists. Loaded only when a specific need arises.
 
+<!-- ads:team-only -->
 The Coordinator controls what context each agent receives. A Programmer Agent working on invoice creation does not need the authentication architecture document unless the invoice creation spec involves auth. Load it when needed, not by default.
 
+<!-- /ads:team-only -->
+<!-- ads:team-only -->
 ## Project Knowledge Files
 
 These three files capture shared context that no individual `skills.md` covers:
@@ -109,6 +113,8 @@ A Programmer Agent dispatch should include:
 
 It should not include: the full TDD Agent session history, the Spec Agent's drafting notes, or Code Inspection findings from a previous unrelated feature.
 
+<!-- /ads:team-only -->
+<!-- ads:team-only -->
 ## Avoiding Context Rot
 
 At the start of every new pipeline cycle:
@@ -118,6 +124,7 @@ At the start of every new pipeline cycle:
 
 The Coordinator must verify spec hash alignment before dispatching any agent. An agent operating against a stale spec hash is operating on context rot. The output will be wrong, confidently.
 
+<!-- /ads:team-only -->
 ## Token Economics
 
 Context has a compounding cost in multi-agent systems. The more agents, the more expensive context management becomes.
@@ -200,8 +207,10 @@ Coordinator to Programmer:
   TDD handoff summary: 47 tests certified. Coverage gaps: EC-04 (no test written — see open question in spec).
 ```
 
+<!-- ads:team-only -->
 The Coordinator always reconstructs context from canonical sources (spec, ADR, project_memory) rather than forwarding agent sessions verbatim. This prevents context degradation from compounding across hops.
 
+<!-- /ads:team-only -->
 ## Consensus and Divergence
 
 When multiple agents produce conflicting outputs (e.g., Software Architect and Code Inspection disagree on a boundary), the Coordinator must resolve the conflict rather than forwarding both to the next agent.

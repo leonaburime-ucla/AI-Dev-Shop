@@ -1,4 +1,5 @@
 ---
+standalone: true
 name: agent-evaluation
 version: 1.0.0
 last_updated: 2026-02-22
@@ -133,8 +134,11 @@ Awareness of systematic biases in LLM-as-judge evaluation:
 
 ## Agent Isolation Evals (Seeded Testing)
 
+<!-- ads:team-only -->
 For testing individual agents in isolation with planted defects, use the **Agent Isolation Eval Framework** at `<AI_DEV_SHOP_ROOT>/harness-engineering/quality/agent-isolation-eval-framework.md`.
+<!-- /ads:team-only -->
 
+<!-- ads:team-only -->
 Isolation evals differ from the pipeline evaluation checkpoints below. Pipeline evals measure end-to-end quality; isolation evals measure each agent's independent capability by giving it controlled inputs with hidden defects and scoring what it catches.
 
 Key resources:
@@ -178,6 +182,7 @@ In the multi-agent pipeline, evaluation occurs at these checkpoints:
 
 The Observer agent is the designated cross-cycle evaluator — it accumulates scores over time and surfaces patterns (e.g., "Programmer Agent consistently misses EC edge cases" or "Code Inspection Agent consistently flags the same architecture violation").
 
+<!-- /ads:team-only -->
 ## Common Failure Modes
 
 **Evaluating process, not outcome**: "The agent followed the right steps" is not a quality signal. "The output satisfies the spec" is.

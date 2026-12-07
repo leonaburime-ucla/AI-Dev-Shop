@@ -1,4 +1,5 @@
 ---
+standalone: true
 name: browser-live-analysis
 version: 1.0.0
 last_updated: 2026-04-06
@@ -9,6 +10,7 @@ description: Reproduce live website behavior in a real browser session using a h
 
 Use this skill when a bug, regression, or acceptance criterion depends on what the browser actually renders or does at runtime.
 
+<!-- ads:team-only -->
 Current provider boundary:
 
 - AI Dev Shop capability name: `browser_automation`
@@ -17,6 +19,7 @@ Current provider boundary:
 
 Do not hardwire routing or user-facing language to Playwright alone. Treat Playwright as the current provider for `browser_automation`, not the permanent architecture.
 
+<!-- /ads:team-only -->
 ## When To Use
 
 - a UI bug only appears in the running app
@@ -24,8 +27,13 @@ Do not hardwire routing or user-facing language to Playwright alone. Treat Playw
 - DOM, layout, hydration, navigation, auth redirect, or client-side state needs direct observation
 - a fix should be verified against the rendered site instead of only unit or E2E output
 
+<!-- ads:team-only -->
 ## Preflight
+<!-- /ads:team-only -->
 
+Verify that the host has a working browser automation provider before relying on it. If unavailable or unverified, report the limitation and use code inspection, tests, logs, or a manual repro.
+
+<!-- ads:team-only -->
 1. Resolve the current host.
 2. Verify MCP surface support:
 
@@ -48,6 +56,7 @@ bash harness-engineering/validators/probe_host_capabilities.sh --host <detected-
 
 If `browser_automation` is not `enabled`, do not bluff. Fall back to code inspection, tests, logs, or manual reproduction instructions.
 
+<!-- /ads:team-only -->
 ## Workflow
 
 1. Start the target app using the project's normal local run command.

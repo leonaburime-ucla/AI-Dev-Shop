@@ -1,4 +1,5 @@
 ---
+standalone: true
 name: data-engineering
 version: 1.0.0
 last_updated: 2026-03-13

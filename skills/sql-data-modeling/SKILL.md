@@ -1,4 +1,5 @@
 ---
+standalone: true
 name: sql-data-modeling
 version: 1.2.1
 last_updated: 2026-11-25

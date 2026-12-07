@@ -1,4 +1,5 @@
 ---
+standalone: true
 name: superpowers-receiving-code-inspection
 description: Use when receiving code review feedback before implementing changes. Guides clarification, technical verification, and pushback when feedback is wrong or incomplete.
 ---
@@ -40,4 +41,6 @@ Handle review feedback with technical evaluation, not reflexive agreement.
   - verify first if feedback comes from an external reviewer
   - clarify first if any item is ambiguous or interdependent
 - Examples: [references/examples.md](references/examples.md)
+<!-- ads:team-only -->
 - Original source: [ORIGINAL.md](ORIGINAL.md)
+<!-- /ads:team-only -->

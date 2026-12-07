@@ -103,6 +103,7 @@ baseline's difference is attributable to *that* behavior rather than a side
 channel. Code Inspection checks the sentence, not only the pass/fail. **If the
 sentence cannot be written, there is no probe.**
 
+<!-- ads:team-only -->
 That last rule is deliberately a judgment call, and it is where mechanization
 stops. Probe fidelity was patched three times in this skill — compile-only, then
 control-run, then assertion-subject — each fix one level deeper than the last, which
@@ -113,6 +114,7 @@ governs code that *executes* behavior it does not *verify*, accepts reviewer
 judgment as "a real cost, accepted deliberately", and guards it with exactly this
 device: the finding must name the behavior, and if it cannot, there is no finding.
 Do not add a fourth mechanical carve-out here.
+<!-- /ads:team-only -->
 
 Then classify:
 
@@ -192,7 +194,9 @@ differs from the primary host along the ledger's deviations, whose probes run in
 CI.
 
 This is the same discipline as the conformance fixtures in
+<!-- ads:team-only -->
 `<AI_DEV_SHOP_ROOT>/harness-engineering/sensors/dependency-structure.md`: a claim
+<!-- /ads:team-only -->
 about a seam that is never exercised fails silently and completely. Once a fixture
 exists, `INJECTED` rows it covers are proven mechanically rather than by review,
 and a change that breaks one fails the build instead of the next reviewer's
@@ -274,8 +278,11 @@ Rows the package does not intend to serve. **These are scored normally above** �
 - `<severity>:<tag>` — <claim> at <location>. Consequence: <what a host hits>.
 ````
 
+<!-- ads:team-only -->
 ## Worked Example — an admin package
+<!-- /ads:team-only -->
 
+<!-- ads:team-only -->
 Primary host: Tovu. Second host: an internal ops console, owner named. Ledger
 authored by Code Inspection, not the package team.
 
@@ -319,3 +326,4 @@ Read what the example demonstrates:
   faces and what the team intends, and neither one silently edits the other.
 - D-05's file count (6) is the change-set locality signal. Even if the fork were
   accepted, an extension costing six files is a liability for whoever rebases it.
+<!-- /ads:team-only -->

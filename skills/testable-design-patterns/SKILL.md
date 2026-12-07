@@ -1,4 +1,5 @@
 ---
+standalone: true
 name: testable-design-patterns
 version: 1.4.0
 last_updated: 2026-07-26
@@ -24,8 +25,10 @@ If macro and micro conflict, adjust the micro design while preserving macro boun
 1. Return assertion-friendly contracts: named fields and explicit actions.
 2. Keep unit boundaries simple enough to test with focused fixtures and minimal mocks.
 3. Treat hard-to-test code as a design defect.
+<!-- ads:team-only -->
 4. Apply the anti-metric-gaming and narrow-exception rules in
    `<AI_DEV_SHOP_ROOT>/harness-engineering/quality/coverage-integrity-policy.md`.
+<!-- /ads:team-only -->
 
 ## Parameter Convention (Required)
 
@@ -53,7 +56,9 @@ export const evaluatePolicy = (
 
 This skill applies to any module containing decision logic, data transformation, or side effects — regardless of what architectural layer or pattern name it carries.
 
+<!-- ads:team-only -->
 **UI / Presentation Layer Exemption:** Declarative markup (JSX/templates and the conditional-rendering expressions inside them) is exempt from the strict branch-extraction rules, complexity limits, and named-predicate requirements. Simple conditional rendering (`isLoaded && !error && <Component />`) stays inline. The exemption covers markup, not logic: event handlers, callbacks, and derived-value computations are not exempt because they sit in a component file. For React logic placement, see `<AI_DEV_SHOP_ROOT>/framework/operations/react-skill-operations.md` (React Component Rules). UI coverage is governed by the lower threshold in `<AI_DEV_SHOP_ROOT>/skills/test-design/SKILL.md` (70%+ line, or documented E2E coverage) — not by the stricter rules in this skill.
+<!-- /ads:team-only -->
 
 The risk-weighted coverage thresholds in `<AI_DEV_SHOP_ROOT>/skills/test-design/SKILL.md` and the scope rules here are co-designed: strict rules + high thresholds for logic-bearing code; lighter rules + lower thresholds for UI. Both must be applied together.
 
@@ -67,11 +72,13 @@ The following rules apply to all in-scope modules (see Scope Boundary above). Th
 - Replace complex boolean chains with named predicate functions: `if (age >= 18 && hasAccount && !isSuspended)` becomes `if (isEligible(user))`.
 - Use guard clauses for simple preconditions — do not extract every guard into a separate function. `if (!user) return null` stays inline.
 - Reserve function extraction for complex multi-variable decisions, not single-condition checks.
+<!-- ads:team-only -->
 - **Cognitive complexity** (Sonar definition) in any in-scope function has a review band and a refactor trigger; **the numbers live in `<AI_DEV_SHOP_ROOT>/harness-engineering/sensors/code-structure-quality.md` and are not restated here**. Cognitive complexity — not cyclomatic — is the gated metric, because it charges a `switch` once regardless of arm count and does not compound guard clauses. Cyclomatic complexity is reported as context only and is never on its own a Required finding.
   - **Why not cyclomatic:** this skill *mandates* exhaustive `switch` over discriminated unions with a `never` default (see Function-Coverage-Friendly below). A 14-variant exhaustive switch scores CC≈15 but cognitive≈1. Gating on CC would hard-fail a pattern this file requires, and every compliant escape is worse: splitting the switch destroys single-point exhaustiveness, and converting it to a handler map turns readable control flow into indirection.
   - **Delta rule:** a breach is Required only when the function is **new or the value increased** against the comparison base. Pre-existing functions above the band do not block unless worsened. Improving a legacy function without clearing the band is allowed and earns no positive credit.
   - Branch coverage cost grows roughly linearly with decision count — a 12-decision function needs on the order of 12 focused tests, not 2^12. Combinatorial effort is a property of *path* coverage, which is not gated here. So a breach is a prompt to look for mixed concerns, not proof of a design defect on its own.
   - The bands are **inherited and provisional, not ADS-calibrated.** Treat them as a starting point pending eval evidence. This gate's status is recorded in the registry, and while it is not `validated` its findings are capped at `RECOMMENDED` — see `<AI_DEV_SHOP_ROOT>/harness-engineering/quality/gate-validation-status.md`.
+<!-- /ads:team-only -->
 - Maximum nesting depth has a warn band and a refactor trigger, with the numbers in the sensor doc, not here. Nesting is the more actionable structural signal: it compounds the preconditions a reader and a test must hold simultaneously, and unlike raw CC it is not largely a restatement of function length. Flatten with guard clauses and early returns before reaching for extraction.
 - Cognitive complexity and nesting are indicators that select functions for human or agent review. They do not by themselves establish that a function is bad, and **a passing value does not establish that it is good** — a clean metric removes a ceiling, it never earns credit.
 
@@ -79,7 +86,9 @@ The following rules apply to all in-scope modules (see Scope Boundary above). Th
 - No side effects in conditionals or ternaries: `const x = condition ? sideEffect() : value` is banned.
 - No implicit fallthrough paths — every branch must resolve to an explicit return value or throw.
 - Functions should be short enough that every statement is reachable by a focused test.
+<!-- ads:team-only -->
 - **Function size (NLOC) is measured and reported on every changed function, and is never a gate.** There is no size threshold in this skill, and a large function is not on its own a Required finding, a Recommended finding, or a refactor trigger. It false-fires on declarative code — a long route table, config object, or validation schema is one long function with no branching and nothing wrong with it. Size is recorded because it changes how a gated result reads: cognitive 14 in 20 lines is dense logic, cognitive 14 in 300 lines is a function doing too many things, and the correct response differs. See `<AI_DEV_SHOP_ROOT>/harness-engineering/sensors/code-structure-quality.md`.
+<!-- /ads:team-only -->
 
 ### Function-Coverage-Friendly
 - Export pure decision helpers for core business rules so they can be unit-tested in isolation.

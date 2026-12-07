@@ -19,6 +19,7 @@ run_hard_checks() {
   python3 "$ROOT_DIR/harness-engineering/validators/validate_path_references.py"
   python3 "$ROOT_DIR/harness-engineering/validators/validate_registry_integrity.py"
   python3 "$ROOT_DIR/harness-engineering/validators/validate_skill_provenance.py"
+  python3 "$ROOT_DIR/harness-engineering/validators/validate_standalone_markers.py"
   python3 "$ROOT_DIR/harness-engineering/validators/validate_sensor_tool_tables.py"
   python3 "$ROOT_DIR/harness-engineering/validators/validate_evaluator_artifacts.py"
   python3 "$ROOT_DIR/harness-engineering/validators/validate_load_bearing_audits.py"
@@ -64,6 +65,7 @@ run_precommit_checks() {
   python3 "$ROOT_DIR/harness-engineering/validators/validate_path_references.py"
   python3 "$ROOT_DIR/harness-engineering/validators/validate_registry_integrity.py"
   python3 "$ROOT_DIR/harness-engineering/validators/validate_skill_provenance.py"
+  python3 "$ROOT_DIR/harness-engineering/validators/validate_standalone_markers.py"
   python3 "$ROOT_DIR/harness-engineering/validators/validate_sensor_tool_tables.py"
   python3 "$ROOT_DIR/harness-engineering/validators/validate_contracts.py"
   python3 "$ROOT_DIR/harness-engineering/validators/validate_slash_command_parity.py"
@@ -83,6 +85,7 @@ run_governance_scenarios() {
   # See harness-engineering/canary/README.md § What it does NOT catch.
 
   echo "==> Governance scenarios"
+  # Also collects test_plugin_export.py and test_update_agentic_plugins.py.
   python3 -m pytest "$ROOT_DIR/harness-engineering/governance-scenarios/" -v --tb=short 2>&1
 }
 

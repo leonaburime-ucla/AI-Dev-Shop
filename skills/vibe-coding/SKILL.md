@@ -1,4 +1,5 @@
 ---
+standalone: true
 name: vibe-coding
 version: 1.0.0
 last_updated: 2026-02-27
@@ -38,5 +39,5 @@ Ship a rough prototype fast. Optimize for momentum and learning, not production 
 
 - Do not claim production readiness.
 - Do not modify security-critical auth/payment flows unless explicitly requested.
-- Do not use real secrets or real PII in examples, fixtures, or config — reference `<AI_DEV_SHOP_ROOT>/framework/governance/data-classification.md` for what counts as PII.
+- Do not use real secrets or real PII in examples, fixtures, or config. Use the project’s data classification policy to identify PII.
 - If the prototype should be hardened, promote to the structured pipeline: run `/spec` with the prototype as reference context. The prototype becomes input for the Spec Agent, not the spec itself.

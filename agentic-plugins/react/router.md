@@ -1,0 +1,14 @@
+---
+name: react
+description: Build and review browser-based React applications, from composition and frontend architecture to theming and search visibility.
+---
+
+# React for the web
+
+Use when the application runs in a browser and uses React. Choose evidence-based browser checks and cover responsive, keyboard and loading/error states.
+
+## Route the work
+
+{{skills_index}}
+
+Use the `shadcn-ui` skill in the `shadcn-ui` plugin (when that plugin is enabled) for its components. Use the `ui-ux-design` skill in the `ui-ux-design` plugin (when that plugin is enabled) for baseline design guidance.

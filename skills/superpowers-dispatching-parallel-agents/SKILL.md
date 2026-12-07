@@ -1,4 +1,5 @@
 ---
+standalone: true
 name: superpowers-dispatching-parallel-agents
 description: Use when there are multiple independent work items or failure clusters that can be investigated in parallel without shared-state conflicts.
 ---
@@ -13,7 +14,9 @@ Split independent work into parallel tracks only when independence is real.
 - Confirm the domains do not require shared state or ordered execution.
 - Prepare one focused task per domain with scope, goal, constraints, and expected output.
 - Resolve the repo agent persona for each parallel track before spawning the platform subagent.
+<!-- ads:team-only -->
 - In every parallel spawn prompt, instruct the subagent to read `<AI_DEV_SHOP_ROOT>/agents/<resolved-agent>/skills.md` before any work.
+<!-- /ads:team-only -->
 - Include any activated conditional skills and the required stage context in every parallel spawn prompt.
 - Dispatch the work in parallel.
 - Review the returned outputs for overlap or conflict.
@@ -24,7 +27,9 @@ Split independent work into parallel tracks only when independence is real.
 - Do not parallelize related failures just to go faster.
 - Do not dispatch multiple agents into the same files without explicit coordination.
 - Do not rely on inherited thread context alone to load repo personas or pipeline-specific instructions.
+<!-- ads:team-only -->
 - Apply the delegated bootstrap and reserved-name validity guard from `<AI_DEV_SHOP_ROOT>/skills/coordination/SKILL.md`. A parallel helper without first-reply persona confirmation is invalid; a parallel helper that claims a reserved pipeline agent name without that confirmation is a mandatory blocker.
+<!-- /ads:team-only -->
 - If independence is unclear, investigate first instead of parallelizing blindly.
 - If conflicts appear on return, resolve them before claiming the parallel split was valid.
 
@@ -44,4 +49,6 @@ Split independent work into parallel tracks only when independence is real.
   - parallelize only when fixing one domain is unlikely to fix or change the others
   - keep work sequential when ownership, state, or edited files overlap
 - Examples: [references/examples.md](references/examples.md)
+<!-- ads:team-only -->
 - Original source: [ORIGINAL.md](ORIGINAL.md)
+<!-- /ads:team-only -->

@@ -1,4 +1,5 @@
 ---
+standalone: true
 name: pattern-priming
 description: Use before writing production code for a new task or new layer to align on style and structure with a small seed example that the human approves.
 ---

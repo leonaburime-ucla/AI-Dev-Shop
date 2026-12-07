@@ -17,6 +17,7 @@ These validators are the first mechanical enforcement layer for this repo.
   - fails when a vendored skill is edited in place, when a locked path is missing,
     and when a shadow `skills-lock.json` appears at the repo root
   - before this, nothing read `computedHash`; two entries had matched no file since `a1721d2`
+- `validate_standalone_markers.py` checks standalone skill and role projections with the exporter's portability rules.
 - `validate_sensor_tool_tables.py`
   - fails when a sensor doc grows a per-stack tool table row (`| Python | tool | command |`)
   - sensors declare a capability — what a command must emit, and `inactive` when none can

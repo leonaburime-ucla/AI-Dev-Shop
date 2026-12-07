@@ -1,4 +1,5 @@
 ---
+standalone: true
 name: system-blueprint
 version: 1.3.0
 last_updated: 2026-05-13
@@ -157,10 +158,12 @@ Discovery rules:
 
 ## Required Output
 
+<!-- ads:team-only -->
 Write one artifact using `<AI_DEV_SHOP_ROOT>/framework/templates/system-blueprint-template.md` to:
 
 `<ADS_MEMORY_ROOT>/reports/pipeline/<NNN>-<project-or-feature>/system-blueprint.md`
 
+<!-- /ads:team-only -->
 The output must include:
 
 1. Functional discovery summary with category applicability, safe assumptions,
@@ -214,6 +217,7 @@ Default to **vertical/domain slicing** for decomposition.
 - Do not turn functional discovery into a questionnaire dump. Keep the artifact
   proportional to the system size and risk.
 
+<!-- ads:team-only -->
 ## Handoff Contract
 
 - Inputs used
@@ -222,3 +226,4 @@ Default to **vertical/domain slicing** for decomposition.
 - Dominant quality attributes for Software Architect handoff
 - Risks/open unknowns
 - Recommended next assignee: Spec Agent
+<!-- /ads:team-only -->

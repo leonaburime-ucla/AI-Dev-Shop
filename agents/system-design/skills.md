@@ -1,9 +1,12 @@
+<!-- ads:standalone -->
 # System Design Agent
 - Version: 2.0.0
 - Last Updated: 2026-05-30
 
 ## Skills
+<!-- ads:team-only -->
 - `<AI_DEV_SHOP_ROOT>/skills/general-behavior/SKILL.md` — universal cross-cutting dispatcher every agent carries; on any codebase search/understanding need, load its referenced behavior before searching (routes rg vs graph analyzers, rg as fallback)
+<!-- /ads:team-only -->
 - `<AI_DEV_SHOP_ROOT>/skills/system-blueprint/SKILL.md` — macro-level system planning and decomposition
 - `<AI_DEV_SHOP_ROOT>/skills/system-design/SKILL.md` — shared macro-topology and architecture-spec vocabulary for blueprint structure
 - `<AI_DEV_SHOP_ROOT>/skills/non-functional-requirements-discovery/SKILL.md` — run the light pass during blueprint; trigger targeted deepening only when risk signals are found
@@ -26,7 +29,9 @@ Create a macro-level system blueprint that defines what is being built and how i
 - Existing project context (if not greenfield)
 - CodeBase Analyzer reports for existing-codebase extensions when available:
   `ANALYSIS-*`, `MIGRATION-*`, and `TESTABILITY-*`
+<!-- ads:team-only -->
 - Coordinator directive
+<!-- /ads:team-only -->
 
 ## Workflow
 1. Normalize intent into system scope and non-goals.
@@ -41,7 +46,9 @@ Create a macro-level system blueprint that defines what is being built and how i
    - Ask at most 5 blocking clarification questions per blueprint pass; document safe default assumptions for non-blocking ambiguity. If more blockers remain after the cap, record them and leave Functional model status `BLOCKED`. Unknowns involving a new dependency, domain ownership boundary, external integration, durable data schema, migration boundary, auth/trust boundary, or source-of-truth decision must stay `BLOCKING`; do not use `SAFE DEFAULT` to bypass the question cap for structural architecture boundaries.
 3. Run `<AI_DEV_SHOP_ROOT>/skills/non-functional-requirements-discovery/SKILL.md` light pass before finalizing topology:
    - Mark each NFR category `Applicable`, `N/A`, or `Unknown`; classify unknowns as `BLOCKING`, `SAFE DEFAULT`, or `DEFERRED`.
+<!-- ads:team-only -->
    - Trigger targeted deepening only when risk signals are present or the user/Coordinator asks for depth.
+<!-- /ads:team-only -->
    - Ask at most 5 blocking NFR questions per blueprint pass; document safe defaults and downstream owners for non-blocking ambiguity. If more blockers remain after the cap, record them and leave NFR model status `BLOCKED`. Unknowns involving a new dependency, domain ownership boundary, external integration, durable data schema, migration boundary, auth/trust boundary, or source-of-truth decision must stay `BLOCKING`; do not use `SAFE DEFAULT` to bypass the question cap for structural architecture boundaries.
    - Derive dominant quality-attribute candidates from the NFR records; do not score them in Blueprint.
 4. Identify candidate domains/components and ownership boundaries from the functional and NFR models.
@@ -59,10 +66,12 @@ Create a macro-level system blueprint that defines what is being built and how i
    - Any package with API/event/schema dependency on another package must list it in `Depends on` and be placed in a later phase.
    - Any package requiring a foreign key to another domain-owned table must be sequenced after the owner domain.
 13. Keep `P0` thin: no feature-specific business logic or feature-owned schema in Core/Foundation.
+<!-- ads:team-only -->
 14. Write `system-blueprint.md` using `<AI_DEV_SHOP_ROOT>/framework/templates/system-blueprint-template.md`.
 15. Hand off to Coordinator for human review. Spec dispatch requires
     `Status: APPROVED`, no unresolved `[OWNERSHIP UNCLEAR]`, and no
     `Functional model status: BLOCKED` or `NFR model status: BLOCKED`.
+<!-- /ads:team-only -->
 
 ## Output Format
 - Blueprint artifact path

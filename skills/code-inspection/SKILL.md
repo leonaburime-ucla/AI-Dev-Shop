@@ -1,4 +1,5 @@
 ---
+standalone: true
 name: code-inspection
 version: 1.2.2
 last_updated: 2026-10-07
@@ -67,15 +68,19 @@ Evaluate every change across all dimensions. Do not skip any.
 ### 4. Code Quality and Maintainability
 - Is each function doing one thing?
 - Are names accurate and domain-aligned?
+<!-- ads:team-only -->
 - Is there duplication that should be extracted? Two questions. **Mechanical:** run the `duplication` slot per its contract — and note that the mechanical answer is narrower than the instinct: a clone group is Required only when this diff **pushes it past three sites** (`head > base && head >= 3`) above threshold — not merely because the group is new. Two sites is a Recommended finding *with* the caveat that extracting may be premature, because a two-site extraction routinely produces a helper parameterized by caller identity. See `<AI_DEV_SHOP_ROOT>/harness-engineering/sensors/duplication.md`.
   - **Semantic:** the slot gates Type-1/Type-2 clones, may report Type-3, and cannot detect Type-4 (semantically equivalent, structurally different), so a clean result does not establish reuse. Assess the diff's new or materially changed behavior against Before You Write in `<AI_DEV_SHOP_ROOT>/skills/implementation-guardrails/SKILL.md`, checking the author's Reuse evidence rather than re-running a whole-project search. A finding names both implementations, the shared invariants, the real differences, and a feasible replacement; disposition follows that section's rule 6 and Finding Classification. Comments such as "sibling of X" are leads, not findings by themselves.
 - Did any unsafe typed-language operation enter? Run the `type_safety` slot. New `no-unsafe-*` / `no-floating-promises` / `@ts-ignore` occurrences and any weakening of compiler strictness are Required; new `any`, `!`, or `as T` are Recommended. A count of zero from rules that were never enabled is not a pass — see `<AI_DEV_SHOP_ROOT>/harness-engineering/sensors/type-safety.md`.
+<!-- /ads:team-only -->
 - Is the complexity justified by the problem?
 - Are non-trivial complexity-sensitive paths explained when the cost or tradeoff is not obvious from the code?
 - Are hidden mutation, hidden dependencies, or boolean flag parameters making the code harder to reason about than necessary?
 - **Are the change's dependencies injected or reached for?** Ask it of the specific things that make code untestable: clock, randomness, environment and config, network, database, filesystem, and any global singleton. A unit that constructs its own collaborator cannot be tested without the real one, and the test that follows will mock a module rather than pass a value. Guidance lives in `<AI_DEV_SHOP_ROOT>/skills/hexagonal-architecture/SKILL.md` (Dependency Injection) and `<AI_DEV_SHOP_ROOT>/skills/coding-foundations/SKILL.md` — do not restate it in the report, cite it.
   - **A DI container is not the standard, and requiring one is a wrong finding.** Explicit constructor or parameter injection satisfies this completely; a default argument bound to the production instance satisfies it while keeping call sites clean. Flagging a script or a leaf helper for not having a composition root is the failure mode here, not the finding.
+<!-- ads:team-only -->
   - **The mechanical half of this is already available and usually unused.** "The core must not import its adapters" is expressible today as a `forbidden_import` rule in `architecture-fitness.md`, computed by the `dependency_graph` slot per `<AI_DEV_SHOP_ROOT>/harness-engineering/sensors/dependency-structure.md`. If the project states a core/adapter or domain/infrastructure split and **no rule encodes it**, the boundary is being enforced by review alone — record that as a Recommended workflow finding against the contract, not against the diff under review.
+<!-- /ads:team-only -->
   - Severity follows consequence, not principle: a hard-wired dependency in a unit with decision logic is a Medium maintainability/testability finding, and Required only when it defeats a spec invariant or a Binding CIC constraint.
 - Will the next agent be able to understand this without reading git history?
 
@@ -114,7 +119,9 @@ Every finding must be classified. This determines whether it blocks progression.
 
 **Optional**: Nice to have. Style preferences, minor readability. Log in project notes if worth tracking.
 
+<!-- ads:team-only -->
 **These three categories describe judgment findings only.** They do not assign dispositions to mechanical findings. A finding produced by a tool takes its severity and disposition from the fixed table in `<AI_DEV_SHOP_ROOT>/skills/function-quality-assessment/references/finding-rubric.md`, capped by the gate's status in `<AI_DEV_SHOP_ROOT>/harness-engineering/quality/gate-validation-status.md` — never from the category it superficially resembles here. Duplication in particular is **not** automatically Recommended: a clone group grown past three sites is `REQUIRED` at `validated` gate status; below that it lands as `RECOMMENDED` at full `Medium` severity — check the registry for the current status. Do not classify a mechanical finding by reading this list.
+<!-- /ads:team-only -->
 
 **Routing keys on disposition, not counts.** Do not route to Refactor based on the number of Recommended findings, and do not escalate because several accumulated. Count-gating is score-gating in a different notation.
 
@@ -185,7 +192,9 @@ Suggested Next Route:
 Programmer Agent to move logic. TestRunner to verify tests remain green.
 ```
 
+<!-- ads:team-only -->
 Simplification findings may carry `reuse`, `stdlib`, `native`, or `delete`. Name the concrete replacement and the behavior it preserves; for `delete`, instead cite evidence that the code is dead or its behavior is outside approved scope, per `<AI_DEV_SHOP_ROOT>/skills/refactor-patterns/SKILL.md` and `<AI_DEV_SHOP_ROOT>/harness-engineering/quality/coverage-integrity-policy.md`. Lines saved never decide disposition.
+<!-- /ads:team-only -->
 
 ## Interaction with Other Agents
 

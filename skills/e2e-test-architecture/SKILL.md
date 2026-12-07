@@ -1,4 +1,5 @@
 ---
+standalone: true
 name: e2e-test-architecture
 version: 1.0.0
 last_updated: 2026-02-26
@@ -46,7 +47,7 @@ E2E tests validate what the user experiences, not what the code does internally.
 - Seed fixtures via API calls (not by manipulating DB directly) — this tests the API too.
 - Clean up fixtures in `afterEach` — do not rely on test order for cleanup.
 - Use factory functions for fixture creation — makes test setup readable.
-- Synthetic data only — follow `<AI_DEV_SHOP_ROOT>/framework/governance/data-classification.md` PII patterns.
+- Synthetic data only — follow the project’s data classification policy for PII patterns.
 
 ## Auth in E2E Tests
 

@@ -1,4 +1,5 @@
 ---
+standalone: true
 name: llm-operations
 version: 1.1.0
 last_updated: 2026-03-24
@@ -41,5 +42,7 @@ Use this for operating AI features in production after prompt or retrieval desig
 - Provider routing, circuit breakers, shadow traffic: `references/routing-and-fallbacks.md`
 - Prompt versioning and eval loops: `references/evaluation-and-prompt-versioning.md`
 - Cost controls and abuse guardrails: `references/ai-finops-and-guardrails.md`
+<!-- ads:team-only -->
 - Cross-host peer-LLM packet, transport, and capability rules: `references/peer-llm-dispatch.md`
 - Codex peer subprocess transport, version quarantine, and crash handling: `references/codex-dispatch.md`
+<!-- /ads:team-only -->

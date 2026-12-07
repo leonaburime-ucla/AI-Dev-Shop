@@ -44,7 +44,9 @@ A finding produced by a tool carries a fixed severity that a reviewing agent
 **Severity and disposition are separate axes.** The severities below are fixed.
 The *dispositions* below apply at `validated` gate status; while a gate is
 `unvalidated` per
+<!-- ads:team-only -->
 `<AI_DEV_SHOP_ROOT>/harness-engineering/quality/gate-validation-status.md`, its
+<!-- /ads:team-only -->
 `REQUIRED` dispositions are capped at `RECOMMENDED` — the finding is still real
 and still carries its stated severity, it just does not block.
 
@@ -101,7 +103,9 @@ rule the findings regime has a one-word bypass.
 
 Existing specialised policies remain authoritative and are not weakened here: a
 Critical or High security finding escalates per
+<!-- ads:team-only -->
 `<AI_DEV_SHOP_ROOT>/framework/governance/escalation-policy.md`, and any path
+<!-- /ads:team-only -->
 violating a spec invariant is Required regardless of reviewer judgment.
 
 ## Finding Shape

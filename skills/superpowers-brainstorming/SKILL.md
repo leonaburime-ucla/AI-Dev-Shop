@@ -1,4 +1,5 @@
 ---
+standalone: true
 name: superpowers-brainstorming
 description: Use when shaping a new feature, component, or behavior change before implementation. Guides short, structured design exploration and approval before code.
 ---
@@ -50,4 +51,6 @@ Turn vague ideas into an approved design before implementation starts.
 - Visual companion guide: [references/visual-companion.md](references/visual-companion.md)
 - Review prompt: [references/spec-document-reviewer-prompt.md](references/spec-document-reviewer-prompt.md)
 - Examples: [references/examples.md](references/examples.md)
+<!-- ads:team-only -->
 - Original source: [ORIGINAL.md](ORIGINAL.md)
+<!-- /ads:team-only -->

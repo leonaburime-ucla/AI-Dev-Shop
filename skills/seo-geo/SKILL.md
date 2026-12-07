@@ -1,4 +1,5 @@
 ---
+standalone: true
 name: seo-geo
 description: Search visibility and indexability for public web surfaces across traditional SEO, generative engines, answer engines, AI retrieval, and chatbot discovery. Use only for public-facing pages, docs, blogs, ecommerce/product pages, directories, marketing surfaces, public app/tool landing pages, app-store metadata, or explicit user requests.
 last_verified: 2026-05-19

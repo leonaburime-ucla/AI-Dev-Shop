@@ -4,6 +4,7 @@ Use this reference whenever an external peer workflow dispatches to `codex exec`
 for `/debate`, `/consensus`, `/cowork`, `/audit-work`, or any packet-first peer
 review.
 
+<!-- ads:team-only -->
 ## Required Transport
 
 Codex peer prompts must begin with the deterministic peer marker:
@@ -52,6 +53,7 @@ Rules:
   instructions in read-only mode have both produced hangs or unusable output in
   prior peer workflows.
 
+<!-- /ads:team-only -->
 ## Version Quarantine
 
 Before assigning Codex any task that requires file, shell, web, or MCP tool use,
@@ -85,6 +87,7 @@ not dispatch Codex for a tool-using peer task. Use one of these paths instead:
 
 Do not spend the full peer budget proving a known-bad runtime is still bad.
 
+<!-- ads:team-only -->
 ## Tool-Use Smoke
 
 If Codex is expected to inspect repo files or run shell commands, run a cheap
@@ -110,6 +113,7 @@ If the smoke exits `133`, emits `Trace/BPT trap`, or returns no usable answer,
 classify Codex as `codex_tool_execution_crash` for that phase. Do not run the
 full task.
 
+<!-- /ads:team-only -->
 ## Crash Handling
 
 Observed failure signature:
@@ -154,6 +158,7 @@ codex exec \
   2> "$RUN_DIR/codex-output.stderr"
 ```
 
+<!-- ads:team-only -->
 ## Multi-Phase Dispatch
 
 Use this only when `/cowork` needs Codex session continuity across diagnosis,
@@ -191,3 +196,4 @@ Rules:
   `/audit-work` runs.
 - If `resume` fails, classify the peer failure and start a fresh session only
   when the workflow can tolerate losing prior Codex context.
+<!-- /ads:team-only -->

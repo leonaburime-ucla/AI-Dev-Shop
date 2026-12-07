@@ -1,4 +1,5 @@
 ---
+standalone: true
 name: superpowers-requesting-code-inspection
 description: Use when completed work should be reviewed before continuing or merging. Prepares a focused review request with scope, git range, and requirements context.
 ---
@@ -39,4 +40,6 @@ Ask for review with enough context to get useful findings back.
   - skip only if there is no meaningful change set yet
 - Review prompt: [references/code-reviewer.md](references/code-reviewer.md)
 - Examples: [references/examples.md](references/examples.md)
+<!-- ads:team-only -->
 - Original source: [ORIGINAL.md](ORIGINAL.md)
+<!-- /ads:team-only -->

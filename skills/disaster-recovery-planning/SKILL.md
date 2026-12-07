@@ -1,4 +1,5 @@
 ---
+standalone: true
 name: disaster-recovery-planning
 version: 1.0.0
 last_updated: 2026-06-03

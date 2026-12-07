@@ -5,7 +5,9 @@ Imported from `Dammyjay93/interface-design`.
 Source characteristics:
 
 - plugin-oriented package for Claude Code
+<!-- ads:team-only -->
 - active command set under `.claude/commands`
+<!-- /ads:team-only -->
 - source examples and system template under `reference/`
 - markdown-first design workflow centered on craft, memory, and consistency
 

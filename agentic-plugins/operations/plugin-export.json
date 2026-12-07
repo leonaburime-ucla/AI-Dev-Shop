@@ -1,0 +1,93 @@
+{
+  "ads_agents": [
+    {
+      "description": "Plan delivery and infrastructure, verify deployments, diagnose operational incidents and define recovery checks.",
+      "source": "devops"
+    }
+  ],
+  "ads_skills": [
+    {
+      "source": "backup-strategy"
+    },
+    {
+      "source": "devops-delivery"
+    },
+    {
+      "source": "disaster-recovery-planning"
+    },
+    {
+      "source": "incident-response"
+    },
+    {
+      "source": "infrastructure-as-code"
+    },
+    {
+      "source": "observability-implementation"
+    }
+  ],
+  "allow_cross_skill_links": true,
+  "allowed_licenses": [
+    "MIT",
+    "Apache-2.0"
+  ],
+  "budgets": {
+    "per_file_bytes": 1210000,
+    "router_bytes": 4096,
+    "total_bytes": 95500
+  },
+  "external_skills": {
+    "architecture-decisions": "software-engineering",
+    "change-management": "software-engineering",
+    "security-review": "software-engineering",
+    "superpowers-verification-before-completion": "software-engineering"
+  },
+  "groups": [
+    {
+      "area": "Delivery",
+      "hint": "rollouts, infrastructure and signals",
+      "skills": [
+        "devops-delivery",
+        "infrastructure-as-code",
+        "observability-implementation",
+        "role-devops"
+      ]
+    },
+    {
+      "area": "Recovery",
+      "hint": "respond, restore and recover services",
+      "skills": [
+        "incident-response",
+        "backup-strategy",
+        "disaster-recovery-planning"
+      ]
+    }
+  ],
+  "manifest": {
+    "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+    "description": "Deliver and operate software with deployment, infrastructure as code, observability, incident response and recovery guidance.",
+    "keywords": [
+      "operations",
+      "infrastructure",
+      "devops",
+      "observability",
+      "deployment",
+      "incident",
+      "recovery"
+    ],
+    "license": "Apache-2.0",
+    "name": "operations",
+    "version": "0.1.0"
+  },
+  "preserve": [
+    "CHANGELOG.md",
+    "LICENSE",
+    "NOTICE",
+    "README.md",
+    "__tests__"
+  ],
+  "router": {
+    "name": "operations",
+    "template": "router.md"
+  },
+  "upstreams": []
+}

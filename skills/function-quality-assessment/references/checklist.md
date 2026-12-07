@@ -193,12 +193,14 @@ listed so the canonical rule stays in one place.
     appropriate without leaking secrets, credentials, or personal data.
     Source: `observability-implementation`, `security-review`.
 
+<!-- ads:team-only -->
 19. **Security and privacy**
     Validate trust boundaries, avoid logging secrets or personal data, avoid
     unsafe string interpolation into queries or commands, and keep untrusted
     data out of executable contexts.
     Source: `security-review`, `api-design`,
     `<AI_DEV_SHOP_ROOT>/framework/governance/data-classification.md`.
+<!-- /ads:team-only -->
 
 20. **Extension point**
     Adding a new rule should mean adding a rule function, strategy, table entry,

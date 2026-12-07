@@ -1,3 +1,9 @@
+---
+standalone: true
+name: web-compliance
+description: Screen website-facing features for privacy, consumer protection, accessibility, content and policy risks before release.
+---
+
 # Web Compliance
 
 ## Purpose

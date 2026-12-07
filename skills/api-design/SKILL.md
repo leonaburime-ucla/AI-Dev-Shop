@@ -1,4 +1,5 @@
 ---
+standalone: true
 name: api-design
 version: 1.0.2
 last_updated: 2026-03-19
@@ -83,7 +84,10 @@ If any gate is unresolved, stop and surface the gap instead of guessing.
 - Use `skills/api-contracts/SKILL.md` only after the primary style is chosen and concrete endpoint/event shapes exist. `api-contracts` validates contract completeness; it does not replace style selection.
 - Use `skills/change-management/SKILL.md` for rollout of breaking contract changes; do not duplicate expand-contract procedure here.
 - Use `skills/spec-writing/SKILL.md` for typed examples and anti-vagueness rules; keep implementation details out of API specs.
+<!-- ads:team-only -->
 - Use `skills/supabase/SKILL.md` only when PostgREST/RPC, edge functions, or Supabase platform behavior shape the interface.
+<!-- /ads:team-only -->
+- For PostgREST, RPC, edge functions, and platform behavior, use the `supabase-engineering` skill in the `database` plugin (when that plugin is enabled).
 - Do not recommend GraphQL, gRPC, or tRPC because they are fashionable. Tie the choice to consumer shape, compatibility needs, and operational cost.
 - Do not leak framework-only details into public contracts. Public APIs must remain understandable without knowledge of internal libraries.
 
@@ -116,7 +120,10 @@ When the API is TypeScript-owned, generated TypeScript clients are in scope, or 
 - `skills/security-review/SKILL.md` for downstream verification of the implemented threat surface after design-time minimums are set here
 - `skills/spec-writing/SKILL.md` when turning the design into `api.spec.md` and related spec files
 - `skills/design-patterns/SKILL.md` when API style depends on BFF, API Gateway, microservices, or event-driven architecture
+<!-- ads:team-only -->
 - `skills/supabase/SKILL.md` when the API surface is PostgREST, RPC, realtime, or edge-function mediated
+<!-- /ads:team-only -->
+- Use the `supabase-engineering` skill in the `database` plugin (when that plugin is enabled) for PostgREST, RPC, Realtime or edge functions.
 
 ## Expected Output
 

@@ -1,4 +1,5 @@
 ---
+standalone: true
 name: reverse-spec
 version: 2.0.0
 last_updated: 2026-05-19
@@ -270,8 +271,10 @@ The requirement format in `references/extraction-layers.md` is an intermediate e
 
 Reverse-spec extraction produces two durable surfaces:
 
+<!-- ads:team-only -->
 1. Raw evidence and intermediate artifacts under `<ADS_MEMORY_ROOT>/reports/reverse-spec/<run-or-module>/`
 2. Curated current-state documentation under `<ADS_MEMORY_ROOT>/specs_as_built/`
+<!-- /ads:team-only -->
 
 The `specs_as_built/` surface is the readable rebuild/migration entrypoint. It summarizes the implemented system by current component, not by historical feature folder. Use:
 

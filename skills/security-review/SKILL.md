@@ -1,4 +1,5 @@
 ---
+standalone: true
 name: security-review
 version: 1.0.0
 last_updated: 2026-02-22

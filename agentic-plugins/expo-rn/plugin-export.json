@@ -1,0 +1,279 @@
+{
+  "ads_agents": [],
+  "ads_skills": [],
+  "allow_cross_skill_links": true,
+  "allowed_licenses": [
+    "MIT",
+    "Apache-2.0"
+  ],
+  "budgets": {
+    "per_file_bytes": 1210000,
+    "router_bytes": 4096,
+    "total_bytes": 1244000
+  },
+  "groups": [
+    {
+      "area": "Start here",
+      "hint": "project structure, versions and migration",
+      "skills": [
+        "expo-overview",
+        "expo-project-structure",
+        "expo-examples",
+        "expo-upgrade",
+        "expo-web-to-native",
+        "expo-brownfield"
+      ]
+    },
+    {
+      "area": "App features",
+      "hint": "UI, routing, data and native bridges",
+      "skills": [
+        "expo-router",
+        "expo-ui",
+        "expo-native-ui",
+        "expo-design-system",
+        "expo-animation",
+        "expo-data-fetching",
+        "expo-app-clip",
+        "expo-dom",
+        "expo-module",
+        "vercel-react-native-skills"
+      ]
+    },
+    {
+      "area": "Build and release",
+      "hint": "device testing, native builds, delivery and updates",
+      "skills": [
+        "expo-dev-client",
+        "eas-simulator",
+        "eas-workflows",
+        "eas-app-stores",
+        "eas-hosting",
+        "eas-update",
+        "eas-update-insights",
+        "eas-observe"
+      ]
+    }
+  ],
+  "manifest": {
+    "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+    "description": "Build, test, debug and release native phone apps with Expo and React Native. The plugin works on its own.",
+    "keywords": [
+      "expo",
+      "react-native",
+      "ios",
+      "iphone",
+      "android",
+      "eas",
+      "mobile"
+    ],
+    "license": "Apache-2.0",
+    "name": "expo-rn",
+    "version": "0.1.0"
+  },
+  "preserve": [
+    "CHANGELOG.md",
+    "LICENSE",
+    "NOTICE",
+    "README.md",
+    "__tests__"
+  ],
+  "router": {
+    "name": "expo-rn",
+    "template": "router.md"
+  },
+  "upstreams": [
+    {
+      "license": "MIT",
+      "license_file": "plugins/expo/LICENSE",
+      "name": "eas-app-stores",
+      "path": "plugins/expo/skills/eas-app-stores",
+      "repo": "https://github.com/expo/skills",
+      "sha": "1223b9b2e3e2081f6728369472601990515d9c58"
+    },
+    {
+      "license": "MIT",
+      "license_file": "plugins/expo/LICENSE",
+      "name": "eas-hosting",
+      "path": "plugins/expo/skills/eas-hosting",
+      "repo": "https://github.com/expo/skills",
+      "sha": "1223b9b2e3e2081f6728369472601990515d9c58"
+    },
+    {
+      "license": "MIT",
+      "license_file": "plugins/expo/LICENSE",
+      "name": "eas-observe",
+      "path": "plugins/expo/skills/eas-observe",
+      "repo": "https://github.com/expo/skills",
+      "sha": "1223b9b2e3e2081f6728369472601990515d9c58"
+    },
+    {
+      "license": "MIT",
+      "license_file": "plugins/expo/LICENSE",
+      "name": "eas-simulator",
+      "path": "plugins/expo/skills/eas-simulator",
+      "repo": "https://github.com/expo/skills",
+      "sha": "1223b9b2e3e2081f6728369472601990515d9c58"
+    },
+    {
+      "license": "MIT",
+      "license_file": "plugins/expo/LICENSE",
+      "name": "eas-update-insights",
+      "path": "plugins/expo/skills/eas-update-insights",
+      "repo": "https://github.com/expo/skills",
+      "sha": "1223b9b2e3e2081f6728369472601990515d9c58"
+    },
+    {
+      "license": "MIT",
+      "license_file": "plugins/expo/LICENSE",
+      "name": "eas-update",
+      "path": "plugins/expo/skills/eas-update",
+      "repo": "https://github.com/expo/skills",
+      "sha": "1223b9b2e3e2081f6728369472601990515d9c58"
+    },
+    {
+      "license": "MIT",
+      "license_file": "plugins/expo/LICENSE",
+      "name": "eas-workflows",
+      "path": "plugins/expo/skills/eas-workflows",
+      "repo": "https://github.com/expo/skills",
+      "sha": "1223b9b2e3e2081f6728369472601990515d9c58"
+    },
+    {
+      "license": "MIT",
+      "license_file": "plugins/expo/LICENSE",
+      "name": "expo-animation",
+      "path": "plugins/expo/skills/expo-animation",
+      "repo": "https://github.com/expo/skills",
+      "sha": "1223b9b2e3e2081f6728369472601990515d9c58"
+    },
+    {
+      "license": "MIT",
+      "license_file": "plugins/expo/LICENSE",
+      "name": "expo-app-clip",
+      "path": "plugins/expo/skills/expo-app-clip",
+      "repo": "https://github.com/expo/skills",
+      "sha": "1223b9b2e3e2081f6728369472601990515d9c58"
+    },
+    {
+      "license": "MIT",
+      "license_file": "plugins/expo/LICENSE",
+      "name": "expo-brownfield",
+      "path": "plugins/expo/skills/expo-brownfield",
+      "repo": "https://github.com/expo/skills",
+      "sha": "1223b9b2e3e2081f6728369472601990515d9c58"
+    },
+    {
+      "license": "MIT",
+      "license_file": "plugins/expo/LICENSE",
+      "name": "expo-data-fetching",
+      "path": "plugins/expo/skills/expo-data-fetching",
+      "repo": "https://github.com/expo/skills",
+      "sha": "1223b9b2e3e2081f6728369472601990515d9c58"
+    },
+    {
+      "license": "MIT",
+      "license_file": "plugins/expo/LICENSE",
+      "name": "expo-design-system",
+      "path": "plugins/expo/skills/expo-design-system",
+      "repo": "https://github.com/expo/skills",
+      "sha": "1223b9b2e3e2081f6728369472601990515d9c58"
+    },
+    {
+      "license": "MIT",
+      "license_file": "plugins/expo/LICENSE",
+      "name": "expo-dev-client",
+      "path": "plugins/expo/skills/expo-dev-client",
+      "repo": "https://github.com/expo/skills",
+      "sha": "1223b9b2e3e2081f6728369472601990515d9c58"
+    },
+    {
+      "license": "MIT",
+      "license_file": "plugins/expo/LICENSE",
+      "name": "expo-dom",
+      "path": "plugins/expo/skills/expo-dom",
+      "repo": "https://github.com/expo/skills",
+      "sha": "1223b9b2e3e2081f6728369472601990515d9c58"
+    },
+    {
+      "license": "MIT",
+      "license_file": "plugins/expo/LICENSE",
+      "name": "expo-examples",
+      "path": "plugins/expo/skills/expo-examples",
+      "repo": "https://github.com/expo/skills",
+      "sha": "1223b9b2e3e2081f6728369472601990515d9c58"
+    },
+    {
+      "license": "MIT",
+      "license_file": "plugins/expo/LICENSE",
+      "name": "expo-module",
+      "path": "plugins/expo/skills/expo-module",
+      "repo": "https://github.com/expo/skills",
+      "sha": "1223b9b2e3e2081f6728369472601990515d9c58"
+    },
+    {
+      "license": "MIT",
+      "license_file": "plugins/expo/LICENSE",
+      "name": "expo-native-ui",
+      "path": "plugins/expo/skills/expo-native-ui",
+      "repo": "https://github.com/expo/skills",
+      "sha": "1223b9b2e3e2081f6728369472601990515d9c58"
+    },
+    {
+      "license": "MIT",
+      "license_file": "plugins/expo/LICENSE",
+      "name": "expo-overview",
+      "path": "plugins/expo/skills/expo-overview",
+      "repo": "https://github.com/expo/skills",
+      "sha": "1223b9b2e3e2081f6728369472601990515d9c58"
+    },
+    {
+      "license": "MIT",
+      "license_file": "plugins/expo/LICENSE",
+      "name": "expo-project-structure",
+      "path": "plugins/expo/skills/expo-project-structure",
+      "repo": "https://github.com/expo/skills",
+      "sha": "1223b9b2e3e2081f6728369472601990515d9c58"
+    },
+    {
+      "license": "MIT",
+      "license_file": "plugins/expo/LICENSE",
+      "name": "expo-router",
+      "path": "plugins/expo/skills/expo-router",
+      "repo": "https://github.com/expo/skills",
+      "sha": "1223b9b2e3e2081f6728369472601990515d9c58"
+    },
+    {
+      "license": "MIT",
+      "license_file": "plugins/expo/LICENSE",
+      "name": "expo-ui",
+      "path": "plugins/expo/skills/expo-ui",
+      "repo": "https://github.com/expo/skills",
+      "sha": "1223b9b2e3e2081f6728369472601990515d9c58"
+    },
+    {
+      "license": "MIT",
+      "license_file": "plugins/expo/LICENSE",
+      "name": "expo-upgrade",
+      "path": "plugins/expo/skills/expo-upgrade",
+      "repo": "https://github.com/expo/skills",
+      "sha": "1223b9b2e3e2081f6728369472601990515d9c58"
+    },
+    {
+      "license": "MIT",
+      "license_file": "plugins/expo/LICENSE",
+      "name": "expo-web-to-native",
+      "path": "plugins/expo/skills/expo-web-to-native",
+      "repo": "https://github.com/expo/skills",
+      "sha": "1223b9b2e3e2081f6728369472601990515d9c58"
+    },
+    {
+      "license": "MIT",
+      "license_source": "frontmatter",
+      "name": "vercel-react-native-skills",
+      "path": "skills/react-native-skills",
+      "repo": "https://github.com/vercel-labs/agent-skills",
+      "sha": "5a37a6329fbad3666c3207392a6a7c0110e92efb"
+    }
+  ]
+}

@@ -1,4 +1,5 @@
 ---
+standalone: true
 name: performance-engineering
 version: 1.0.0
 last_updated: 2026-02-26
@@ -52,4 +53,8 @@ Performance is a spec requirement, not an afterthought. When a spec declares lat
 
 ## References
 
-For web/frontend performance work, load `references/web-performance-targets.md` for Core Web Vitals targets, image optimization patterns, and performance budgets.
+<!-- ads:team-only -->
+For web/frontend performance work, use the [web-performance skill](../web-performance/SKILL.md) for Core Web Vitals targets, image optimization patterns, and performance budgets.
+<!-- /ads:team-only -->
+
+For browser-specific performance, use the `web-performance` skill in the `react` plugin (when that plugin is enabled).

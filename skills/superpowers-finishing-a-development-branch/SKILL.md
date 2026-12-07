@@ -1,4 +1,5 @@
 ---
+standalone: true
 name: superpowers-finishing-a-development-branch
 description: Use when implementation is done and you need to wrap up the branch cleanly. Verifies readiness, then offers merge, PR, keep, or discard paths.
 ---
@@ -58,5 +59,7 @@ Load `references/commit-standards.md` for:
   4. Discard this work
   ```
 - Examples: [references/examples.md](references/examples.md)
-- Pair with [superpowers-using-git-worktrees](../superpowers-using-git-worktrees/SKILL.md)
+- Pair with `superpowers-using-git-worktrees`
+<!-- ads:team-only -->
 - Original source: [ORIGINAL.md](ORIGINAL.md)
+<!-- /ads:team-only -->

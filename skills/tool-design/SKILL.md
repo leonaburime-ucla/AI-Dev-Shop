@@ -1,4 +1,5 @@
 ---
+standalone: true
 name: tool-design
 version: 1.0.0
 last_updated: 2026-02-22
@@ -73,7 +74,7 @@ Each error should tell the agent: what went wrong, why, and what to do.
 
 ## Parameter Design
 
-Apply the two-object paradigm consistently (see `<ADS_MEMORY_ROOT>/knowledge/project_notes.md`):
+Apply the two-object paradigm consistently:
 - First argument: required parameters
 - Second argument: optional parameters with defaults
 

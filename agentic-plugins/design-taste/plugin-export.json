@@ -1,0 +1,175 @@
+{
+  "ads_agents": [],
+  "ads_skills": [],
+  "allow_cross_skill_links": true,
+  "allowed_licenses": [
+    "MIT",
+    "Apache-2.0"
+  ],
+  "budgets": {
+    "per_file_bytes": 1210000,
+    "router_bytes": 4096,
+    "total_bytes": 3287000
+  },
+  "groups": [
+    {
+      "area": "Directions",
+      "hint": "choose the aesthetic the user requested",
+      "skills": [
+        "design-taste-frontend",
+        "design-taste-frontend-v1",
+        "gpt-taste",
+        "high-end-visual-design",
+        "industrial-brutalist-ui",
+        "minimalist-ui",
+        "stitch-design-taste",
+        "brandkit"
+      ]
+    },
+    {
+      "area": "Execution",
+      "hint": "turn a direction into a screen or refinement",
+      "skills": [
+        "image-to-code",
+        "imagegen-frontend-mobile",
+        "imagegen-frontend-web",
+        "redesign-existing-projects",
+        "full-output-enforcement",
+        "impeccable"
+      ]
+    }
+  ],
+  "manifest": {
+    "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+    "description": "Opt-in opinionated aesthetic guidance. Use only when the user asks for a style or taste direction.",
+    "keywords": [],
+    "license": "Apache-2.0",
+    "name": "design-taste",
+    "version": "0.1.0"
+  },
+  "preserve": [
+    "CHANGELOG.md",
+    "LICENSE",
+    "NOTICE",
+    "README.md",
+    "__tests__"
+  ],
+  "router": {
+    "name": "design-taste",
+    "template": "router.md"
+  },
+  "upstreams": [
+    {
+      "license": "Apache-2.0",
+      "license_file": "LICENSE",
+      "name": "impeccable",
+      "path": "plugin/skills/impeccable",
+      "repo": "https://github.com/pbakaus/impeccable",
+      "sha": "fd00b34ef636a3b69b82e500b18370664dc9274e"
+    },
+    {
+      "license": "MIT",
+      "license_file": "LICENSE",
+      "name": "brandkit",
+      "path": "skills/brandkit",
+      "repo": "https://github.com/Leonxlnx/taste-skill",
+      "sha": "e988add20dab0fa97d7a76781c48961c8184288e"
+    },
+    {
+      "license": "MIT",
+      "license_file": "LICENSE",
+      "name": "design-taste-frontend",
+      "path": "skills/taste-skill",
+      "repo": "https://github.com/Leonxlnx/taste-skill",
+      "sha": "e988add20dab0fa97d7a76781c48961c8184288e"
+    },
+    {
+      "license": "MIT",
+      "license_file": "LICENSE",
+      "name": "design-taste-frontend-v1",
+      "path": "skills/taste-skill-v1",
+      "repo": "https://github.com/Leonxlnx/taste-skill",
+      "sha": "e988add20dab0fa97d7a76781c48961c8184288e"
+    },
+    {
+      "license": "MIT",
+      "license_file": "LICENSE",
+      "name": "full-output-enforcement",
+      "path": "skills/output-skill",
+      "repo": "https://github.com/Leonxlnx/taste-skill",
+      "sha": "e988add20dab0fa97d7a76781c48961c8184288e"
+    },
+    {
+      "license": "MIT",
+      "license_file": "LICENSE",
+      "name": "gpt-taste",
+      "path": "skills/gpt-tasteskill",
+      "repo": "https://github.com/Leonxlnx/taste-skill",
+      "sha": "e988add20dab0fa97d7a76781c48961c8184288e"
+    },
+    {
+      "license": "MIT",
+      "license_file": "LICENSE",
+      "name": "high-end-visual-design",
+      "path": "skills/soft-skill",
+      "repo": "https://github.com/Leonxlnx/taste-skill",
+      "sha": "e988add20dab0fa97d7a76781c48961c8184288e"
+    },
+    {
+      "license": "MIT",
+      "license_file": "LICENSE",
+      "name": "image-to-code",
+      "path": "skills/image-to-code-skill",
+      "repo": "https://github.com/Leonxlnx/taste-skill",
+      "sha": "e988add20dab0fa97d7a76781c48961c8184288e"
+    },
+    {
+      "license": "MIT",
+      "license_file": "LICENSE",
+      "name": "imagegen-frontend-mobile",
+      "path": "skills/imagegen-frontend-mobile",
+      "repo": "https://github.com/Leonxlnx/taste-skill",
+      "sha": "e988add20dab0fa97d7a76781c48961c8184288e"
+    },
+    {
+      "license": "MIT",
+      "license_file": "LICENSE",
+      "name": "imagegen-frontend-web",
+      "path": "skills/imagegen-frontend-web",
+      "repo": "https://github.com/Leonxlnx/taste-skill",
+      "sha": "e988add20dab0fa97d7a76781c48961c8184288e"
+    },
+    {
+      "license": "MIT",
+      "license_file": "LICENSE",
+      "name": "industrial-brutalist-ui",
+      "path": "skills/brutalist-skill",
+      "repo": "https://github.com/Leonxlnx/taste-skill",
+      "sha": "e988add20dab0fa97d7a76781c48961c8184288e"
+    },
+    {
+      "license": "MIT",
+      "license_file": "LICENSE",
+      "name": "minimalist-ui",
+      "path": "skills/minimalist-skill",
+      "repo": "https://github.com/Leonxlnx/taste-skill",
+      "sha": "e988add20dab0fa97d7a76781c48961c8184288e"
+    },
+    {
+      "license": "MIT",
+      "license_file": "LICENSE",
+      "name": "redesign-existing-projects",
+      "path": "skills/redesign-skill",
+      "repo": "https://github.com/Leonxlnx/taste-skill",
+      "sha": "e988add20dab0fa97d7a76781c48961c8184288e"
+    },
+    {
+      "license": "MIT",
+      "license_file": "LICENSE",
+      "name": "stitch-design-taste",
+      "path": "skills/stitch-skill",
+      "repo": "https://github.com/Leonxlnx/taste-skill",
+      "sha": "e988add20dab0fa97d7a76781c48961c8184288e"
+    }
+  ]
+}

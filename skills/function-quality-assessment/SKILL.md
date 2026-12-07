@@ -1,4 +1,5 @@
 ---
+standalone: true
 name: function-quality-assessment
 version: 2.0.0
 last_updated: 2026-07-26
@@ -163,8 +164,10 @@ For every new or materially changed function in scope:
 8. For rule, validation, batch, or reducer workflows, confirm at least one
    adversarial aggregate/cross-item behavior test or probe exists.
 9. Classify findings using the thresholds below.
+<!-- ads:team-only -->
 10. Add a Function Quality Assessment section to the saved code review report at
    `<ADS_MEMORY_ROOT>/reports/code-inspection/CR-<feature-id>-<YYYY-MM-DD>.md`.
+<!-- /ads:team-only -->
 
 Do not create a separate function-quality report by default. Code Inspection already
 owns the retained review artifact; this assessment belongs inside that report.
@@ -215,7 +218,9 @@ unresolved mechanical breach to avoid a block.
 
 Existing specialised policies remain authoritative and are not weakened here — a
 Critical or High security finding escalates per
+<!-- ads:team-only -->
 `<AI_DEV_SHOP_ROOT>/framework/governance/escalation-policy.md`, and any path
+<!-- /ads:team-only -->
 violating a spec invariant is Required regardless of reviewer judgment.
 
 **One local fix cycle** applies to an unresolved judgment-severity `High`. The

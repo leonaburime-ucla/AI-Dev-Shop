@@ -58,7 +58,9 @@ When the peer-facing prompt presents named options, candidates, or proposed shif
 
 ## Default Pattern
 
+<!-- ads:team-only -->
 - Follow `<AI_DEV_SHOP_ROOT>/skills/coordination/SKILL.md` (Dispatch Prompt Construction) for task scope and the standing-rule block.
+<!-- /ads:team-only -->
 - Build a shared packet first.
 - Make the packet packet-first and work-log-first.
 - Treat raw diffs, commits, or logs as supporting evidence, not the default payload.
@@ -128,10 +130,14 @@ The `gemini` CLI has been sunsetted for the individual tier. Use `agy` as the Ge
 
 **Key dispatch rules for `agy`:**
 
+<!-- ads:team-only -->
 - **Always run from a directory with no `AGENTS.md` in the working directory or any ancestor.** `agy` has no `--ignore-rules` flag and discovers `AGENTS.md` by walking ancestor directories, so any working dir still *inside* the repo tree can inherit the repo's root `AGENTS.md` and pollute the peer's context with Coordinator startup noise. "Outside the repo" is not sufficient by itself in a single-folder install where `<ADS_MEMORY_ROOT>` lives inside the repo tree.
+<!-- /ads:team-only -->
 - **File context is the default, staged, not denied.** Running clean must not starve Gemini of the files it needs — that under-contexts deep work. Because `agy` can only read files inside its own working directory, stage the necessary repo files for it: copy the files the peer needs into the staging base's `files/` subdir (preserving relative paths), run `agy` from the staging base, and reference the staged paths in the packet so Gemini reads real file content with its file tools — without inheriting the repo's `AGENTS.md`. Choose the staging base by install topology:
+<!-- ads:team-only -->
   - **Subfolder install** (`<ADS_MEMORY_ROOT>` is a sibling OUTSIDE the repo tree): use `<ADS_MEMORY_ROOT>/tmp/peer-dispatch/<workflow>/`.
   - **Single-folder install** (`<ADS_MEMORY_ROOT>` lives INSIDE the repo tree, e.g. `AI-Dev-Shop/ADS-memory/`, and a root `AGENTS.md` exists): staging under `<ADS_MEMORY_ROOT>/tmp/...` is still inside the repo tree and does NOT escape ancestor-walk discovery — use a genuinely external base instead, e.g. `${TMPDIR:-/tmp}/ads-peer-dispatch/<workflow>/`.
+<!-- /ads:team-only -->
   - Either way, verify no `AGENTS.md` resolves from the chosen base before dispatch. Reference ONLY the staged paths in the packet, never the original repo paths — `agy` cannot read outside its working dir, so an original-repo path is an unreadable dangling reference. Prefer a bounded, named file set over copying the whole tree. Only fall back to a fully self-contained inline packet (no staged files) when the peer genuinely needs no file reads or the set is too large to stage cleanly.
 - **Model flag:** `--model "Gemini 3.1 Pro (High)"` (use the exact string from `agy models`). The default peer model is `Gemini 3.1 Pro (High)`.
 - **Output mode:** `agy` returns plain text via `--print`. There is no `--output-format json` equivalent. Use the full stdout (stripped) as the peer answer — do not truncate to last line.
@@ -188,19 +194,23 @@ skills that show a brief defer here rather than listing the fields again.
 
 The brief must include:
 
+<!-- ads:team-only -->
 1. **Planned peers** — the peer models, named under the `Model Identity
    Disclosure Guard` in `<AI_DEV_SHOP_ROOT>/skills/swarm-consensus/SKILL.md`.
+<!-- /ads:team-only -->
 2. **Current positions** — one short line per participant when prior peer
    positions exist.
 3. **Reasoning summary** — the strongest 2-4 reasons, disagreements, or risks.
 4. **Next ask** — the exact question this dispatch asks the peers to answer.
 5. **Run meaning** — what replying `run` will execute.
+<!-- ads:team-only -->
 6. **File context (mandatory)** — state plainly that peers will read repo files
    for more context and better results, and name the bounded file set or staged
    path being made available. Reading necessary files is the default; if a run is
    deliberately packet-only, say so and why. For Gemini/`agy`, name the staged
    `<ADS_MEMORY_ROOT>/tmp/peer-dispatch/<workflow>/files/` set per the
    peer-dispatch rules above.
+<!-- /ads:team-only -->
 
 For debate rebuttal rounds, the brief must make the next-round ask explicit:
 what positions are being challenged, which disagreements matter, and what
@@ -230,20 +240,30 @@ This section is the source of truth for the temporary dispatch fallback location
 
 Do not assume every peer CLI can read every local path.
 
+<!-- ads:team-only -->
 - Ignored repo paths such as `<ADS_MEMORY_ROOT>/.local-artifacts/` may be invisible to some tool layers.
+<!-- /ads:team-only -->
 - Generic OS temp paths such as `/tmp` may be outside the peer's allowed workspace.
 - Default pattern:
+<!-- ads:team-only -->
   - write the authoring packet to `<ADS_MEMORY_ROOT>/.local-artifacts/`
+<!-- /ads:team-only -->
   - if the peer can be served with a self-contained `stdin` payload, use that instead of any file path
   - if the peer can read the authoring path and still needs file-based transport, use it directly
+<!-- ads:team-only -->
   - if the peer cannot read it because the path is ignored, unreadable, or out of workspace, tell the user briefly and create a temporary peer-readable dispatch copy under `<ADS_MEMORY_ROOT>/tmp/peer-dispatch/<workflow>/`
+<!-- /ads:team-only -->
   - give the peer the dispatch copy path, not the authoring path
 - If needed, create a dispatch copy inside:
+<!-- ads:team-only -->
   - `<ADS_MEMORY_ROOT>/tmp/peer-dispatch/<workflow>/` inside the workspace root for local-only runs, or
   - `<AI_DEV_SHOP_ROOT>/tmp/peer-dispatch/<workflow>/` when the toolkit is a subfolder install and `<ADS_MEMORY_ROOT>` is a sibling path outside the peer CLI's allowed workspace,
   - a retained `<ADS_MEMORY_ROOT>/reports/...` path only when the user explicitly wants a repo-kept artifact or the workflow itself is already being retained
+<!-- /ads:team-only -->
 - Do not put the dispatch copy under a gitignored or tool-ignored path if the peer needs to read it with file tools.
+<!-- ads:team-only -->
 - Do not promote a local-only packet into `<ADS_MEMORY_ROOT>/reports/` just to satisfy peer readability. Use the workspace `tmp/` fallback first.
+<!-- /ads:team-only -->
 
 If the packet is copied for dispatch, record both:
 
@@ -258,7 +278,9 @@ Before the full peer review or debate call, run a cheap readability probe agains
   `ACK_PACKET_RECEIVED <packet-id or deterministic packet marker> -- I received the packet and will work on it.`
 - If that probe fails because the path is ignored, unreadable, or out of workspace, classify it as `path_or_permission_failure`.
 - Tell the user briefly which path failed.
+<!-- ads:team-only -->
 - Fix the dispatch path, prefer `<ADS_MEMORY_ROOT>/tmp/peer-dispatch/<workflow>/`, and retry once before spending tokens on the real task.
+<!-- /ads:team-only -->
 - Do not treat a failed readability probe as model disagreement or reasoning failure.
 
 ### Transport Observability Classification
@@ -376,9 +398,13 @@ Keep it to one short line. Don't add stall warnings or recommendations — the u
 
 Dispatch copies are transport artifacts, not primary evidence.
 
+<!-- ads:team-only -->
 - Keep the authoring packet in `<ADS_MEMORY_ROOT>/.local-artifacts/` or `<ADS_MEMORY_ROOT>/reports/` according to the user's retention choice.
+<!-- /ads:team-only -->
 - Delete temporary dispatch copies after the peer run finishes unless the user explicitly asks to retain them.
+<!-- ads:team-only -->
 - If a local-only dispatch copy in `tmp/` should be kept after the run, move it into `<ADS_MEMORY_ROOT>/.local-artifacts/` instead of leaving it in the workspace `tmp/`.
+<!-- /ads:team-only -->
 - If the dispatch copy is retained temporarily for troubleshooting, say so and clean it up before closing the task when feasible.
 
 ## Failure Classification
@@ -409,7 +435,9 @@ If that retry falls back to plain text, keep the fallback on a shorter bounded t
 - If a requested Claude model is unproven locally or the CLI rejects it, run `skills/swarm-consensus/scripts/cli_smoke_test.py` in discovery mode before asking the user for another model. Do not keep guessing manually when the smoke harness already exists.
 - If Claude rejects an alias and prints `Try --model to switch to ...`, treat that suggestion as a discovery candidate only. Do not switch to a different family/version until the Model Memory Map has been checked for an exact saved preference or model-plan `command_model`.
 - For Claude consensus flows, use discovery with `--claude-require json`. For Claude audit flows that may need plain-text fallback, use `--claude-require both`.
+<!-- ads:team-only -->
 - A valid Claude proof is any one of: an exact environment cache hit from `<ADS_MEMORY_ROOT>/reports/swarm-consensus/smoke-tests/last-known-good.json` with a real artifact path, an exact-model `session_success` earlier in the current session on the same host/CLI, or a fresh discovery run that writes a new artifact.
+<!-- /ads:team-only -->
 - If discovery finds a working exact model in the same requested family/version, use that exact model and say it was smoke-proven on this host. If discovery only finds a different family/version, stop and ask the user before switching.
 - Keep the ask explicit: what to inspect, what to ignore, what output shape to return.
 - Require strengths as well as findings so the user sees what should stay unchanged.
@@ -421,7 +449,9 @@ Use this checklist for `/consensus`, `/debate`, `/audit-work`, `/cowork`, and an
 Check model sources in this order:
 
 1. Per-run controls: `claude_model=...`, `gemini_model=...`, `codex_model=...`.
+<!-- ads:team-only -->
 2. Project knowledge root evidence: resolve `<ADS_MEMORY_ROOT>` from `ADS_MEMORY_ROOT`, `ADS_PROJECT_KNOWLEDGE_ROOT`, `ADS_WORKSPACE_ROOT`, or sibling `ADS-memory/`, then inspect retained and local smoke-test caches, discovery reports, and consensus reports there. The retained cache is `<ADS_MEMORY_ROOT>/reports/swarm-consensus/smoke-tests/last-known-good.json`; a legacy local cache of the same name is still read as a fallback.
+<!-- /ads:team-only -->
 3. AI Dev Shop repo evidence: inspect repo `.local-artifacts/`, repo `reports/`, and bounded peer-dispatch packets under `tmp/peer-dispatch/`.
 4. Workspace and home CLI config files that expose model defaults. Workspace config (`.gemini/settings.json` in repo root) takes precedence over home config (`~/.gemini/settings.json`). Claude CLI uses `~/.claude/settings.json`; Gemini CLI uses `model.name` in settings; Codex saves its model in `~/.codex/config.toml` and also reports it in the session startup header (`model: <id>`). These are fallback preferences such as `us.anthropic.claude-opus-4-6-v1[1m]` or `gemini-3.1-pro-preview`.
 5. Candidate ladders: `skills/swarm-consensus/references/model-candidate-ladders.json`. These are discovery candidates, not proof by themselves.

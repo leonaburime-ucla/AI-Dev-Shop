@@ -1,4 +1,5 @@
 ---
+standalone: true
 name: superpowers-using-git-worktrees
 description: Use when work needs an isolated branch workspace or before implementation in a dirty repo. Sets up a safe git worktree and verifies the baseline.
 ---
@@ -44,6 +45,8 @@ Create an isolated workspace before implementation when the current tree should 
   git check-ignore -q .worktrees
   git check-ignore -q worktrees
   ```
-- Pair with [superpowers-finishing-a-development-branch](../superpowers-finishing-a-development-branch/SKILL.md)
+- Pair with `superpowers-finishing-a-development-branch`
 - Examples: [references/examples.md](references/examples.md)
+<!-- ads:team-only -->
 - Original source: [ORIGINAL.md](ORIGINAL.md)
+<!-- /ads:team-only -->

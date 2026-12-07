@@ -1,4 +1,5 @@
 ---
+standalone: true
 name: frontend-react-orcbash
 version: 1.3.1
 last_updated: 2026-03-17
@@ -123,7 +124,9 @@ Orchestrator rule:
 
 Component logic rule:
 
+<!-- ads:team-only -->
 - Follow `<AI_DEV_SHOP_ROOT>/framework/operations/react-skill-operations.md` (React Component Rules) for component logic placement.
+<!-- /ads:team-only -->
 
 ## Feedback and Failure Handling Contract
 

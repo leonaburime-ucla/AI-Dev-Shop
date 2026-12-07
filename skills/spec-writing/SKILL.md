@@ -1,4 +1,5 @@
 ---
+standalone: true
 name: spec-writing
 version: 1.0.0
 last_updated: 2026-02-22
@@ -168,6 +169,7 @@ A spec is ready when:
 
 **Interface described in prose**: Any requirement describing a data shape, API contract, or interface that could be expressed as a typed definition or JSON example should be. Prose descriptions generate more interpretation variance across agents.
 
+<!-- ads:team-only -->
 ## What Belongs Where
 
 | Content | Location |
@@ -217,6 +219,7 @@ Example of compliant usage: "The system must return HTTP 422 with body `{ error:
 
 **Mechanical validation**: run `python3 <AI_DEV_SHOP_ROOT>/framework/spec-providers/speckit/validators/validate_spec_package.py <spec-folder> --phase spec --update-hash` before handoff. Treat any non-zero exit code as a blocking failure. Use the spec package directory, not the `feature.spec.md` file path. If `python3` is unavailable, try `python` or `py`; if the validator runtime is still unavailable, stop unless a human approves a single-line `validator_manual_waiver` in `pipeline-state.md` with reviewer, timestamp, reason, and manual checks performed.
 
+<!-- /ads:team-only -->
 ## Brownfield / Legacy Code Rule
 
 When writing a spec for a new feature in a codebase that already exists, apply these rules without exception. Ignoring them produces "SpecFall" — an undeliverable attempt to comprehensively document a legacy system before any new work can begin.

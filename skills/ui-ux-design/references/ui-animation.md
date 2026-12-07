@@ -1,7 +1,9 @@
 # UI Animation
 
+<!-- ads:team-only -->
 > Maintained in AI-Dev-Shop. Downstream copies are synced from here; edit it in
 > AI-Dev-Shop, not in a downstream copy.
+<!-- /ads:team-only -->
 
 Use this reference when implementing any animation: scroll reveals, text reveals,
 transitions, pinned or scroll-linked sections, or micro-interactions.

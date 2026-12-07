@@ -1,4 +1,5 @@
 ---
+standalone: true
 name: test-design
 version: 1.2.0
 last_updated: 2026-10-25
@@ -94,7 +95,9 @@ Examples:
 - `__tests__/integration/req-004.model-selection.integration.test.ts`
 - `__tests__/e2e/chat-sidebar.e2e.test.ts`
 
+<!-- ads:team-only -->
 If a repository has an approved existing convention that differs, the override must be documented in `<ADS_MEMORY_ROOT>/knowledge/project_memory.md` and referenced in the certification output. Without an explicit override, this directory rule is mandatory.
+<!-- /ads:team-only -->
 
 ## Test File Naming Convention (Required)
 
@@ -110,11 +113,15 @@ Examples:
 - `req-004.model-selection.integration.test.ts`
 - `chat-sidebar.e2e.test.ts`
 
+<!-- ads:team-only -->
 If a repository has an approved existing convention that differs, the override must be documented in `<ADS_MEMORY_ROOT>/knowledge/project_memory.md` and referenced in the certification output. Without an explicit override, this naming rule is mandatory.
+<!-- /ads:team-only -->
 
 ## Test Certification Protocol
 
+<!-- ads:team-only -->
 Every test suite must include a certification record. This is the mechanism that prevents "green tests, wrong behavior." Use `<AI_DEV_SHOP_ROOT>/framework/templates/test-certification-template.md` as the starting point.
+<!-- /ads:team-only -->
 
 ```
 # Test Certification
@@ -138,7 +145,9 @@ success before it executes the suite.
 ### Coverage Integrity (Canonical)
 
 Apply
+<!-- ads:team-only -->
 `<AI_DEV_SHOP_ROOT>/harness-engineering/quality/coverage-integrity-policy.md`.
+<!-- /ads:team-only -->
 Coverage gates must be met by exercising behavior through real seams, not by
 weakening tests, production behavior, contracts, or coverage scope. Any narrow
 exception must satisfy that policy's evidence and approval contract.
@@ -177,12 +186,14 @@ If no custom profile is provided, defaults apply automatically. Persist the acti
 - Target state is **no uncovered lines** in changed or high-priority runtime code paths.
 - If uncovered lines remain, they require explicit written justification before stopping the cycle.
 - Acceptable justifications are limited to concrete technical constraints (for example: unreachable defensive branch tied to runtime/environment, vendor boundary that cannot be deterministically simulated, or deprecated path pending approved removal).
+<!-- ads:team-only -->
 - Any justification that relies on a narrow-exception category (generated/vendor
   code, compiler-proven unreachable defense, runtime/environment-only path, or
   deprecated path pending approved removal) must satisfy the evidence and
   **human-approval** contract in
   `<AI_DEV_SHOP_ROOT>/harness-engineering/quality/coverage-integrity-policy.md`.
   A specialist may recommend such a justification but may not self-approve it.
+<!-- /ads:team-only -->
 - "Not enough time" or "too hard to test" are not valid justifications.
 
 Coverage targets are risk-weighted by module class. Apply the correct threshold based on what the file does, not where it lives in the directory tree.
@@ -206,7 +217,9 @@ it.
 
 **Touched-file non-regression rule:** Once a file reaches its threshold, a subsequent change to that file cannot drop coverage below that threshold. A PR that regresses a file must either add tests through Coordinator-owned routing or explicitly document the regression justification in the certification record.
 
+<!-- ads:team-only -->
 **Project-level override:** If the risk profile of a project justifies globally higher or lower thresholds (e.g., a payment processor requiring 100% branch coverage on business logic, or a prototype where 70% is acceptable across the board), document the override in `<ADS_MEMORY_ROOT>/knowledge/project_memory.md` and reference it in the test certification record. Without a documented override, the table above governs.
+<!-- /ads:team-only -->
 
 **Integration and acceptance coverage (non-negotiable regardless of module class):**
 - All public API contracts and database boundaries: covered by integration tests
@@ -267,7 +280,9 @@ These rules come from a 2026-10-25 mutation run across two TypeScript monorepos 
 - **AP12 Unproven doubles and conformance suites** (F2.6). Fakes, in-memory repos and shared conformance suites are never shown to *fail* on a wrong adapter. Give each conformance suite a broken-adapter self-test: one deliberate defect per check, each expected to fail. Run every in-memory repo through the same contract suite as its real repo.
 - **AP13 Memoisation and identity unpinned**. Factory caches, build-once behaviour and DI token ids can be emptied silently. Assert `expect(createX(ports)).toBe(createX(ports))`, that the build step ran once, that different ports give a different instance, and that token ids are distinct and stable.
 
+<!-- ads:team-only -->
 Tests that are the only guard of an invariant but grep, hash or spawn the source (F1.4), and production files no test imports (F2.3), are code and process problems: see `<AI_DEV_SHOP_ROOT>/harness-engineering/quality/testability-antipatterns.md`. For running the mutation tool itself, see `<AI_DEV_SHOP_ROOT>/harness-engineering/sensors/mutation-quality.md` § Run-Validity Pitfalls.
+<!-- /ads:team-only -->
 
 ## Drift Detection
 
@@ -291,13 +306,17 @@ This is the connective tissue that keeps specs, tests, and code in provable alig
 
 Flaky tests block advancement. A known-flaky exclusion may remove a test from
 pass-rate math only when it is recorded in
+<!-- ads:team-only -->
 `<ADS_MEMORY_ROOT>/knowledge/known-flaky-tests.md` with `test_id`,
+<!-- /ads:team-only -->
 `approved_by`, `approved_at`, `reason`, `stabilization_owner`,
 `stabilization_ticket`, and `expires_at` fields. The TestRunner report must
+<!-- ads:team-only -->
 reject malformed or expired registry entries, list every accepted exclusion, and
 report the stabilization need to Coordinator.
 Use `<AI_DEV_SHOP_ROOT>/framework/templates/known-flaky-tests-template.md` when
 initializing the registry.
+<!-- /ads:team-only -->
 
 **Copying spec hash manually**: Automate hash generation and certification. Manual copy-paste is how hashes go stale silently.
 

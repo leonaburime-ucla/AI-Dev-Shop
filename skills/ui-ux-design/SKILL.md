@@ -1,4 +1,5 @@
 ---
+standalone: true
 name: ui-ux-design
 version: 1.7.0
 last_updated: 2026-10-30
@@ -97,9 +98,11 @@ Match the output to the operating context:
   and report what changed, why, the UI Loop mode used, what was actually observed,
   and unresolved tradeoffs. Do not force a standalone design artifact unless the
   user or pipeline asks for one.
+<!-- ads:team-only -->
 - **Pre-implementation or pipeline direction:** write a concise design artifact at
   the path defined by the consuming persona or active pipeline. The Web Design Agent
   uses `<ADS_MEMORY_ROOT>/reports/pipeline/<NNN>-<feature-name>/web-design-spec.md`.
+<!-- /ads:team-only -->
 - **Audit-only:** provide prioritized findings and evidence without editing files.
 
 When a design artifact is required, include:

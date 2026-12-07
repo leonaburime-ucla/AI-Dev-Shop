@@ -1,4 +1,5 @@
 ---
+standalone: true
 name: postgresql
 version: 1.2.0
 last_updated: 2026-11-25
@@ -19,7 +20,7 @@ Keep this file lean. Open references only when you need concrete syntax or deepe
 
 ## Upstream References (Progressive Disclosure)
 
-For concrete incorrect-vs-correct SQL examples with metrics, load selectively from the official Supabase Postgres best-practices skill (installed in `<AI_DEV_SHOP_ROOT>/skills/supabase-postgres-best-practices/` — never hand-edit):
+For concrete incorrect-vs-correct SQL examples with metrics, load selectively from the official Supabase Postgres best-practices skill:
 
 - `references/conn-pooling.md` — pooler configuration rules
 - `references/conn-limits.md` — connection limit tuning
@@ -34,7 +35,7 @@ For concrete incorrect-vs-correct SQL examples with metrics, load selectively fr
 - `references/data-batch-inserts.md` — batch insert patterns
 - `references/data-upsert.md` — upsert patterns
 
-All paths relative to `<AI_DEV_SHOP_ROOT>/skills/supabase-postgres-best-practices/`. Do not load these by default — only when the task specifically involves that concern.
+All paths relative to the `supabase-postgres-best-practices` skill. Do not load these by default — only when the task specifically involves that concern.
 
 ## Working Rules
 

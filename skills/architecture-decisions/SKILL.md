@@ -1,4 +1,5 @@
 ---
+standalone: true
 name: architecture-decisions
 version: 1.2.1
 last_updated: 2026-10-07
@@ -55,7 +56,9 @@ Before selecting a pattern, classify the system's primary drivers:
 - For each API or event contract, assign one test approach: consumer-driven, schema validation, or integration test.
 - If `system-blueprint.md` assigns data ownership, encode owner and non-owner constraints in the ADR.
 - Identify parallelizable slices and sequencing constraints for `tasks.md`.
+<!-- ads:team-only -->
 - Write `adr.md` using `<AI_DEV_SHOP_ROOT>/framework/templates/adr-template.md`. Complete Constitution Check, Research Summary, Default Heuristic Alignment, Quality Attribute Scorecard, Tradeoff Tension, Why This Won, Runner-Up Comparison, Mitigations Required, Re-evaluation Triggers, Complexity Justification, and the directory structure decision below.
+<!-- /ads:team-only -->
 
 ## Architecture Scorecard
 
@@ -211,6 +214,7 @@ passed.
 
 Run all three, over the module boundary the ADR actually named:
 
+<!-- ads:team-only -->
 - `<AI_DEV_SHOP_ROOT>/skills/codebase-analysis/scripts/main_sequence.py` — Ca/Ce,
   instability, distance. Read against
   `references/component-coupling-metrics.md`.
@@ -219,9 +223,12 @@ Run all three, over the module boundary the ADR actually named:
 - `<AI_DEV_SHOP_ROOT>/skills/codebase-analysis/scripts/api_surface.py` — with
   `--baseline` from the previous re-score, so surface **growth** is visible.
   Without a prior run there is no growth reading, only a level.
+<!-- /ads:team-only -->
 
 **Retain each diagnostic's raw `--json` output as its own file**, in
+<!-- ads:team-only -->
 `<ADS_MEMORY_ROOT>/reports/observer/adr-rescore/<ADR-id>-<YYYYMMDD>/`:
+<!-- /ads:team-only -->
 
 ```text
 main-sequence.json      coupling
@@ -240,7 +247,9 @@ the *next* one impossible. Capture the full run — a `--top`-truncated file is
 refused as a baseline.
 
 Plus, when a `hidden` co-change pair from
+<!-- ads:team-only -->
 `<AI_DEV_SHOP_ROOT>/harness-engineering/sensors/change-history.md` crosses a
+<!-- /ads:team-only -->
 boundary the ADR declared: that is the strongest available evidence the
 partition did not hold, because it is behavioral rather than structural.
 
@@ -261,7 +270,9 @@ partition did not hold, because it is behavioral rather than structural.
   which routes to a new ADR, and the numbers alone cannot tell those apart.
 
 Record the result as an **`[ADR_RE_SCORE]`** entry in `memory-store.md` per
+<!-- ads:team-only -->
 `<AI_DEV_SHOP_ROOT>/framework/memory/memory-schema.md`. **Not `[QUALITY]`** —
+<!-- /ads:team-only -->
 that entry type scores an agent's output on `/10` dimensions and carries no ADR
 id, no 1–5 architecture axis, no confidence, and no baseline-artifact field.
 
@@ -482,11 +493,15 @@ These terms appear throughout architecture discussions. Precision matters.
 
 **Adapter**: A concrete implementation of a port. Swappable without changing the port definition.
 
+<!-- ads:team-only -->
 ## Architecture Decision Record (ADR) Format
+<!-- /ads:team-only -->
 
+<!-- ads:team-only -->
 Every significant architecture choice must be recorded. Use `<AI_DEV_SHOP_ROOT>/framework/templates/adr-template.md` — it includes all required sections: Constitution Check, Research Summary, Context, Decision, Rationale, Pattern Evaluation, Consequences, Module/Service Boundaries, API/Event Contract Summary, Enforcement, Related Decisions, Default Heuristic Alignment, and Complexity Justification.
 
 ADRs live in `<ADS_MEMORY_ROOT>/reports/pipeline/<NNN>-<feature-name>/`. They are inputs to the Programmer Agent and Code Inspection Agent — architectural violations are violations of a recorded ADR.
+<!-- /ads:team-only -->
 
 ## Directory Structure Decision (Required in Every ADR)
 

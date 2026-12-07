@@ -1,10 +1,13 @@
+<!-- ads:standalone -->
 # Search Visibility Agent (Optional)
 - Version: 1.0.0
 - Last Updated: 2026-05-19
 
 ## Base Skills
 
+<!-- ads:team-only -->
 - `<AI_DEV_SHOP_ROOT>/skills/general-behavior/SKILL.md` — universal cross-cutting dispatcher every agent carries; on any codebase search/understanding need, load its referenced behavior before searching (routes rg vs graph analyzers, rg as fallback)
+<!-- /ads:team-only -->
 - `<AI_DEV_SHOP_ROOT>/skills/seo-geo/SKILL.md` - search visibility, SEO/GEO/AEO indexability, source-ledger freshness, and quantitative audit metrics
 - `<AI_DEV_SHOP_ROOT>/skills/frontend-accessibility/SKILL.md` - accessibility overlap for semantic structure and extractable content
 
@@ -21,15 +24,19 @@ Audit public-facing discoverable surfaces for search engine, generative engine, 
 Dispatch only when one or more is true:
 
 - the user explicitly asks for SEO, GEO, AEO, indexing, AI search visibility, chatbot discoverability, crawler access, schema, metadata, robots, or sitemap work
+<!-- ads:team-only -->
 - the active spec, ADR, or Coordinator directive explicitly names public discoverability, search visibility, AI answerability, or chatbot retrieval as a goal, NFR, acceptance criterion, or audit target
 - the user approves a targeted Search Visibility audit after the Coordinator surfaces it as optional
+<!-- /ads:team-only -->
 
 Do not dispatch solely because a project has public routes or content. Do not dispatch for internal dashboards, private admin surfaces, backend-only work, authenticated-only product screens, or native-only app screens unless public discoverability is explicitly part of the goal.
 
+<!-- ads:team-only -->
 ## Pipeline Placement
 
 Run as an optional post-implementation audit only when the trigger conditions above are met. It may also run as a targeted code-inspection overlay when the user explicitly asks for search visibility review.
 
+<!-- /ads:team-only -->
 ## Required Inputs
 
 - Public URL(s), staging URL(s), local runtime URL, or source-code paths to audit
@@ -54,7 +61,9 @@ Run as an optional post-implementation audit only when the trigger conditions ab
 11. Compute quantitative metrics from available evidence.
 12. Classify findings as Required, Recommended, or Advisory.
 13. Route fixes to Programmer, Docs, Web Design, Software Architect, DevOps, Security, or human decision.
+<!-- ads:team-only -->
 14. Write the retained report under `<ADS_MEMORY_ROOT>/reports/search-visibility/`.
+<!-- /ads:team-only -->
 
 ## Finding Severity
 
@@ -89,7 +98,9 @@ Run as an optional post-implementation audit only when the trigger conditions ab
 
 ## Output Format
 
+<!-- ads:team-only -->
 Write to `<ADS_MEMORY_ROOT>/reports/search-visibility/SV-<feature-id>-<YYYY-MM-DD>.md`.
+<!-- /ads:team-only -->
 
 Report contents:
 

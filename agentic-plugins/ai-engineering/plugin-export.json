@@ -1,0 +1,85 @@
+{
+  "ads_agents": [],
+  "ads_skills": [
+    {
+      "source": "agent-evaluation"
+    },
+    {
+      "source": "context-engineering"
+    },
+    {
+      "exclude_files": [
+        "references/claude-code-cli-audits.md",
+        "references/codex-dispatch.md",
+        "references/peer-llm-dispatch.md"
+      ],
+      "source": "llm-operations"
+    },
+    {
+      "source": "rag-ai-integration"
+    },
+    {
+      "source": "tool-design"
+    }
+  ],
+  "allow_cross_skill_links": true,
+  "allowed_licenses": [
+    "MIT",
+    "Apache-2.0"
+  ],
+  "budgets": {
+    "per_file_bytes": 1210000,
+    "router_bytes": 4096,
+    "total_bytes": 68000
+  },
+  "external_skills": {
+    "security-review": "software-engineering"
+  },
+  "groups": [
+    {
+      "area": "Application design",
+      "hint": "retrieval, agent context and tools",
+      "skills": [
+        "rag-ai-integration",
+        "context-engineering",
+        "tool-design"
+      ]
+    },
+    {
+      "area": "Runtime quality",
+      "hint": "routing, budgets and evaluation",
+      "skills": [
+        "llm-operations",
+        "agent-evaluation"
+      ]
+    }
+  ],
+  "manifest": {
+    "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+    "description": "Build and operate AI-powered application features with retrieval, model runtime controls, evaluation, context, and tools.",
+    "keywords": [
+      "ai",
+      "llm",
+      "retrieval",
+      "rag",
+      "evaluation",
+      "context",
+      "tools"
+    ],
+    "license": "Apache-2.0",
+    "name": "ai-engineering",
+    "version": "0.1.0"
+  },
+  "preserve": [
+    "CHANGELOG.md",
+    "LICENSE",
+    "NOTICE",
+    "README.md",
+    "__tests__"
+  ],
+  "router": {
+    "name": "ai-engineering",
+    "template": "router.md"
+  },
+  "upstreams": []
+}

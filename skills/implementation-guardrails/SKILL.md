@@ -1,4 +1,5 @@
 ---
+standalone: true
 name: implementation-guardrails
 version: 1.4.1
 last_updated: 2026-10-07

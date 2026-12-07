@@ -1,4 +1,5 @@
 ---
+standalone: true
 name: non-functional-requirements-discovery
 version: 1.0.0
 last_updated: 2026-05-13
@@ -159,6 +160,7 @@ total, unless the user explicitly requests exhaustive discovery.
 - `BLOCKING` unknowns should block only the stage that cannot proceed
   responsibly without the answer.
 
+<!-- ads:team-only -->
 ## Handoff Contract
 
 Emit:
@@ -171,3 +173,4 @@ Emit:
 - Dominant quality-attribute candidates for Software Architect, derived from the material
   NFR records, with no scores.
 - Downstream owner for each unresolved or material record.
+<!-- /ads:team-only -->

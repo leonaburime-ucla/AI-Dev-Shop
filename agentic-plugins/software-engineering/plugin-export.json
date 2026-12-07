@@ -1,0 +1,417 @@
+{
+  "ads_agents": [
+    {
+      "description": "Review a code change for correctness, architectural boundaries, test quality, maintainability and regression risk.",
+      "source": "code-inspection"
+    },
+    {
+      "description": "Write and review developer documentation, interface guidance and release notes grounded in observable behavior.",
+      "source": "docs"
+    },
+    {
+      "description": "Implement an approved change with explicit boundaries, maintainable code and evidence that behavior works as required.",
+      "source": "programmer"
+    },
+    {
+      "description": "Design and verify end-to-end user journeys, critical paths, browser coverage and realistic failure cases.",
+      "source": "qa-e2e"
+    },
+    {
+      "description": "Pressure-test a product specification for ambiguous requirements, unsupported assumptions and failure cases before implementation.",
+      "source": "red-team"
+    },
+    {
+      "description": "Find behavior-preserving changes that reduce complexity, protect capabilities and improve test seams.",
+      "source": "refactor"
+    },
+    {
+      "description": "Review application changes for trust-boundary violations, authorization gaps, unsafe inputs and exposed data.",
+      "source": "security"
+    },
+    {
+      "description": "Make and review architecture decisions, choose boundaries, and explain design tradeoffs and risks.",
+      "source": "software-architect"
+    },
+    {
+      "description": "Design macro system topology with domain boundaries, scale estimates, integrations and reliability tradeoffs.",
+      "source": "system-design"
+    },
+    {
+      "description": "Turn behavioral requirements and invariants into discriminating tests and verify that failures prove the right thing.",
+      "source": "tdd"
+    },
+    {
+      "description": "Shape a quick exploratory prototype while naming shortcuts, limits, risks and the path to production.",
+      "source": "vibecoder"
+    }
+  ],
+  "ads_skills": [
+    {
+      "source": "adversarial-test-design"
+    },
+    {
+      "source": "api-contracts"
+    },
+    {
+      "source": "api-design"
+    },
+    {
+      "source": "architecture-decisions"
+    },
+    {
+      "source": "architecture-migration"
+    },
+    {
+      "source": "backend-implementation"
+    },
+    {
+      "source": "change-management"
+    },
+    {
+      "source": "code-inspection"
+    },
+    {
+      "source": "coding-foundations"
+    },
+    {
+      "source": "design-patterns"
+    },
+    {
+      "source": "developer-documentation"
+    },
+    {
+      "source": "e2e-test-architecture"
+    },
+    {
+      "source": "focused-test"
+    },
+    {
+      "source": "function-quality-assessment"
+    },
+    {
+      "source": "hexagonal-architecture"
+    },
+    {
+      "source": "implementation-guardrails"
+    },
+    {
+      "source": "inline-code-documentation"
+    },
+    {
+      "source": "non-functional-requirements-discovery"
+    },
+    {
+      "source": "package-extensibility"
+    },
+    {
+      "source": "pattern-priming"
+    },
+    {
+      "source": "performance-engineering"
+    },
+    {
+      "source": "refactor-patterns"
+    },
+    {
+      "source": "reverse-spec"
+    },
+    {
+      "source": "secure-input-handling"
+    },
+    {
+      "source": "security-review"
+    },
+    {
+      "source": "spec-writing"
+    },
+    {
+      "derived_from": {
+        "license": "MIT",
+        "license_file": "LICENSE",
+        "repo": "https://github.com/obra/superpowers",
+        "sha": "22f0b463e7a5e579904dd6211a520321035526f7"
+      },
+      "exclude_files": [
+        "ORIGINAL.md",
+        "README.md"
+      ],
+      "source": "superpowers-brainstorming"
+    },
+    {
+      "derived_from": {
+        "license": "MIT",
+        "license_file": "LICENSE",
+        "repo": "https://github.com/obra/superpowers",
+        "sha": "22f0b463e7a5e579904dd6211a520321035526f7"
+      },
+      "exclude_files": [
+        "ORIGINAL.md",
+        "README.md"
+      ],
+      "source": "superpowers-dispatching-parallel-agents"
+    },
+    {
+      "derived_from": {
+        "license": "MIT",
+        "license_file": "LICENSE",
+        "repo": "https://github.com/obra/superpowers",
+        "sha": "22f0b463e7a5e579904dd6211a520321035526f7"
+      },
+      "exclude_files": [
+        "ORIGINAL.md",
+        "README.md"
+      ],
+      "source": "superpowers-finishing-a-development-branch"
+    },
+    {
+      "derived_from": {
+        "license": "MIT",
+        "license_file": "LICENSE",
+        "repo": "https://github.com/obra/superpowers",
+        "sha": "22f0b463e7a5e579904dd6211a520321035526f7"
+      },
+      "exclude_files": [
+        "ORIGINAL.md",
+        "README.md"
+      ],
+      "source": "superpowers-receiving-code-inspection"
+    },
+    {
+      "derived_from": {
+        "license": "MIT",
+        "license_file": "LICENSE",
+        "repo": "https://github.com/obra/superpowers",
+        "sha": "22f0b463e7a5e579904dd6211a520321035526f7"
+      },
+      "exclude_files": [
+        "ORIGINAL.md",
+        "README.md"
+      ],
+      "source": "superpowers-requesting-code-inspection"
+    },
+    {
+      "derived_from": {
+        "license": "MIT",
+        "license_file": "LICENSE",
+        "repo": "https://github.com/obra/superpowers",
+        "sha": "22f0b463e7a5e579904dd6211a520321035526f7"
+      },
+      "exclude_files": [
+        "ORIGINAL.md",
+        "README.md"
+      ],
+      "source": "superpowers-using-git-worktrees"
+    },
+    {
+      "derived_from": {
+        "license": "MIT",
+        "license_file": "LICENSE",
+        "repo": "https://github.com/obra/superpowers",
+        "sha": "22f0b463e7a5e579904dd6211a520321035526f7"
+      },
+      "exclude_files": [
+        "ORIGINAL.md",
+        "README.md"
+      ],
+      "source": "superpowers-verification-before-completion"
+    },
+    {
+      "derived_from": {
+        "license": "MIT",
+        "license_file": "LICENSE",
+        "repo": "https://github.com/obra/superpowers",
+        "sha": "22f0b463e7a5e579904dd6211a520321035526f7"
+      },
+      "exclude_files": [
+        "ORIGINAL.md",
+        "README.md"
+      ],
+      "source": "superpowers-writing-plans"
+    },
+    {
+      "source": "syntax-aware-editing"
+    },
+    {
+      "source": "system-blueprint"
+    },
+    {
+      "source": "system-design"
+    },
+    {
+      "exclude_files": [
+        "CREATION-LOG.md"
+      ],
+      "source": "systematic-debugging"
+    },
+    {
+      "source": "test-design"
+    },
+    {
+      "source": "testable-design-patterns"
+    },
+    {
+      "source": "vibe-coding"
+    },
+    {
+      "name": "orc-bash",
+      "source": "orc-bash-foundations"
+    }
+  ],
+  "allow_cross_skill_links": true,
+  "allowed_licenses": [
+    "MIT",
+    "Apache-2.0"
+  ],
+  "budgets": {
+    "per_file_bytes": 1210000,
+    "router_bytes": 4096,
+    "total_bytes": 1383500
+  },
+  "external_skills": {
+    "backup-strategy": "operations",
+    "browser-live-analysis": "react",
+    "context-engineering": "ai-engineering",
+    "data-engineering": "database",
+    "disaster-recovery-planning": "operations",
+    "feature-slice-design": "react",
+    "frontend-accessibility": "ui-ux-design",
+    "infrastructure-as-code": "operations",
+    "interface-design": "ui-ux-design",
+    "llm-operations": "ai-engineering",
+    "observability-implementation": "operations",
+    "postgresql": "database",
+    "rag-ai-integration": "ai-engineering",
+    "sql-data-modeling": "database",
+    "tool-design": "ai-engineering",
+    "ui-ux-design": "ui-ux-design",
+    "web-compliance": "ui-ux-design"
+  },
+  "groups": [
+    {
+      "area": "Spec and planning",
+      "hint": "scope, reuse and constraints",
+      "skills": [
+        "spec-writing",
+        "reverse-spec",
+        "non-functional-requirements-discovery",
+        "superpowers-brainstorming",
+        "superpowers-writing-plans",
+        "role-red-team"
+      ]
+    },
+    {
+      "area": "Architecture and API",
+      "hint": "contracts, seams and system design",
+      "skills": [
+        "architecture-decisions",
+        "architecture-migration",
+        "backend-implementation",
+        "api-design",
+        "api-contracts",
+        "design-patterns",
+        "hexagonal-architecture",
+        "orc-bash",
+        "system-blueprint",
+        "system-design",
+        "package-extensibility",
+        "improve-codebase-architecture",
+        "role-software-architect",
+        "role-system-design"
+      ]
+    },
+    {
+      "area": "Implementation",
+      "hint": "workflows and safe changes",
+      "skills": [
+        "coding-foundations",
+        "implementation-guardrails",
+        "pattern-priming",
+        "syntax-aware-editing",
+        "change-management",
+        "vibe-coding",
+        "role-programmer",
+        "role-vibecoder",
+        "superpowers-dispatching-parallel-agents",
+        "superpowers-using-git-worktrees",
+        "superpowers-finishing-a-development-branch"
+      ]
+    },
+    {
+      "area": "Verification",
+      "hint": "TDD, debugging and quality",
+      "skills": [
+        "test-design",
+        "adversarial-test-design",
+        "e2e-test-architecture",
+        "focused-test",
+        "testable-design-patterns",
+        "systematic-debugging",
+        "performance-engineering",
+        "function-quality-assessment",
+        "role-tdd",
+        "role-qa-e2e",
+        "superpowers-verification-before-completion"
+      ]
+    },
+    {
+      "area": "Review and refactor",
+      "hint": "code, behavior and trust boundaries",
+      "skills": [
+        "code-inspection",
+        "refactor-patterns",
+        "secure-input-handling",
+        "security-review",
+        "role-code-inspection",
+        "role-refactor",
+        "role-security",
+        "superpowers-requesting-code-inspection",
+        "superpowers-receiving-code-inspection"
+      ]
+    },
+    {
+      "area": "Docs",
+      "hint": "developer and inline documentation",
+      "skills": [
+        "developer-documentation",
+        "inline-code-documentation",
+        "role-docs"
+      ]
+    }
+  ],
+  "manifest": {
+    "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+    "description": "Plan, implement, debug, test and review software changes with explicit boundaries and honest verification.",
+    "keywords": [
+      "coding",
+      "software-engineering",
+      "architecture",
+      "debugging",
+      "quality",
+      "refactoring"
+    ],
+    "license": "Apache-2.0",
+    "name": "software-engineering",
+    "version": "0.4.0"
+  },
+  "preserve": [
+    "CHANGELOG.md",
+    "LICENSE",
+    "NOTICE",
+    "README.md",
+    "__tests__"
+  ],
+  "router": {
+    "name": "software-engineering",
+    "template": "router.md"
+  },
+  "upstreams": [
+    {
+      "license": "MIT",
+      "license_file": "LICENSE",
+      "name": "improve-codebase-architecture",
+      "path": "skills/engineering/improve-codebase-architecture",
+      "repo": "https://github.com/mattpocock/skills",
+      "sha": "f72828b1963140a33111a18bb3c4c64ebac305bc"
+    }
+  ]
+}

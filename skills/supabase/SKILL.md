@@ -1,4 +1,5 @@
 ---
+standalone: true
 name: supabase
 version: 1.1.3
 last_updated: 2026-04-10
@@ -61,24 +62,24 @@ Start here, then load only the reference you need:
 
 ## Upstream References (Progressive Disclosure)
 
-When the task requires depth beyond what this skill's own references provide, load selectively from the official Supabase agent-skills (installed in `<AI_DEV_SHOP_ROOT>/skills/` — never hand-edit those directories):
+When the task requires depth beyond what this skill's own references provide, load selectively from the official Supabase agent-skills:
 
 **Supabase CLI, migrations, and operational safety:**
-- `<AI_DEV_SHOP_ROOT>/skills/supabase-upstream/SKILL.md` for CLI workflow (`supabase migration new`, `db pull`, `db advisors`), MCP server troubleshooting, security checklist (BOLA/IDOR, views-bypass-RLS, `auth.role()` deprecation, JWT freshness), and changelog verification
+- the `supabase-upstream` skill for CLI workflow (`supabase migration new`, `db pull`, `db advisors`), MCP server troubleshooting, security checklist (BOLA/IDOR, views-bypass-RLS, `auth.role()` deprecation, JWT freshness), and changelog verification
 
-**Postgres performance and operations (load by concern):**
-- `<AI_DEV_SHOP_ROOT>/skills/supabase-postgres-best-practices/references/conn-pooling.md` — connection pooler configuration
-- `<AI_DEV_SHOP_ROOT>/skills/supabase-postgres-best-practices/references/conn-limits.md` — connection limit tuning
-- `<AI_DEV_SHOP_ROOT>/skills/supabase-postgres-best-practices/references/conn-idle-timeout.md` — idle connection timeout
-- `<AI_DEV_SHOP_ROOT>/skills/supabase-postgres-best-practices/references/conn-prepared-statements.md` — prepared statement behavior with poolers
-- `<AI_DEV_SHOP_ROOT>/skills/supabase-postgres-best-practices/references/monitor-pg-stat-statements.md` — query statistics monitoring
-- `<AI_DEV_SHOP_ROOT>/skills/supabase-postgres-best-practices/references/monitor-vacuum-analyze.md` — vacuum and analyze tuning
-- `<AI_DEV_SHOP_ROOT>/skills/supabase-postgres-best-practices/references/lock-deadlock-prevention.md` — deadlock prevention patterns
-- `<AI_DEV_SHOP_ROOT>/skills/supabase-postgres-best-practices/references/lock-skip-locked.md` — skip-locked queue pattern
-- `<AI_DEV_SHOP_ROOT>/skills/supabase-postgres-best-practices/references/data-n-plus-one.md` — N+1 query detection
-- `<AI_DEV_SHOP_ROOT>/skills/supabase-postgres-best-practices/references/data-batch-inserts.md` — batch insert patterns
-- `<AI_DEV_SHOP_ROOT>/skills/supabase-postgres-best-practices/references/data-upsert.md` — upsert patterns
-- `<AI_DEV_SHOP_ROOT>/skills/supabase-postgres-best-practices/references/security-rls-performance.md` — RLS performance optimization
+**Postgres performance and operations (load by concern from the `supabase-postgres-best-practices` skill):**
+- `references/conn-pooling.md` — connection pooler configuration
+- `references/conn-limits.md` — connection limit tuning
+- `references/conn-idle-timeout.md` — idle connection timeout
+- `references/conn-prepared-statements.md` — prepared statement behavior with poolers
+- `references/monitor-pg-stat-statements.md` — query statistics monitoring
+- `references/monitor-vacuum-analyze.md` — vacuum and analyze tuning
+- `references/lock-deadlock-prevention.md` — deadlock prevention patterns
+- `references/lock-skip-locked.md` — skip-locked queue pattern
+- `references/data-n-plus-one.md` — N+1 query detection
+- `references/data-batch-inserts.md` — batch insert patterns
+- `references/data-upsert.md` — upsert patterns
+- `references/security-rls-performance.md` — RLS performance optimization
 
 Do not load these by default. Load only when the specific task requires that topic.
 
@@ -86,6 +87,9 @@ Do not load these by default. Load only when the specific task requires that top
 
 Run this preflight before claiming live Supabase verification:
 
+Confirm that the host has a working Supabase client or MCP connection before claiming live verification. Report a missing or unverified connection rather than inferring success.
+
+<!-- ads:team-only -->
 1. Resolve the current host.
 2. Verify MCP surface support:
 
@@ -108,6 +112,7 @@ bash harness-engineering/validators/probe_host_capabilities.sh --host <detected-
 If `supabase_mcp` is not `enabled`, do not bluff. Fall back to static `sql-data-modeling` and `postgresql` checks plus any manual verification instructions that fit the task.
 If `supabase_mcp` is `enabled` but the actual runtime verification path fails because the provider is unreachable, unauthenticated, or not attached to the expected project, report that explicitly and fall back to static checks plus manual follow-up guidance.
 
+<!-- /ads:team-only -->
 ## When to Use
 
 Use this skill when the task involves:

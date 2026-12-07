@@ -1,0 +1,123 @@
+{
+  "ads_agents": [
+    {
+      "description": "Set principal design direction and implement visual UI changes with responsive, accessible design and browser evidence.",
+      "source": "web-design"
+    }
+  ],
+  "ads_skills": [
+    {
+      "source": "advanced-frontend-architecture"
+    },
+    {
+      "source": "browser-live-analysis"
+    },
+    {
+      "source": "feature-slice-design"
+    },
+    {
+      "source": "frontend-react-orcbash"
+    },
+    {
+      "source": "seo-geo"
+    },
+    {
+      "source": "theming"
+    },
+    {
+      "source": "web-performance"
+    }
+  ],
+  "allow_cross_skill_links": true,
+  "allowed_licenses": [
+    "MIT",
+    "Apache-2.0"
+  ],
+  "budgets": {
+    "per_file_bytes": 1210000,
+    "router_bytes": 4096,
+    "total_bytes": 560000
+  },
+  "external_skills": {
+    "backend-implementation": "software-engineering",
+    "coding-foundations": "software-engineering",
+    "design-patterns": "software-engineering",
+    "frontend-accessibility": "ui-ux-design",
+    "hexagonal-architecture": "software-engineering",
+    "interface-design": "ui-ux-design",
+    "testable-design-patterns": "software-engineering",
+    "ui-ux-design": "ui-ux-design",
+    "web-compliance": "ui-ux-design"
+  },
+  "groups": [
+    {
+      "area": "Architecture",
+      "hint": "browser boundaries and composable components",
+      "skills": [
+        "advanced-frontend-architecture",
+        "feature-slice-design",
+        "frontend-react-orcbash",
+        "vercel-composition-patterns",
+        "vercel-react-best-practices"
+      ]
+    },
+    {
+      "area": "Web quality",
+      "hint": "theming, browser evidence and discoverability",
+      "skills": [
+        "theming",
+        "browser-live-analysis",
+        "seo-geo",
+        "role-web-design",
+        "web-performance"
+      ]
+    }
+  ],
+  "manifest": {
+    "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+    "description": "Build and review browser-based React applications, from composition and frontend architecture to theming and search visibility.",
+    "keywords": [
+      "react",
+      "web",
+      "nextjs",
+      "frontend",
+      "browser",
+      "seo"
+    ],
+    "license": "Apache-2.0",
+    "name": "react",
+    "version": "0.1.0"
+  },
+  "preserve": [
+    "CHANGELOG.md",
+    "LICENSE",
+    "NOTICE",
+    "README.md",
+    "__tests__"
+  ],
+  "router": {
+    "name": "react",
+    "template": "router.md"
+  },
+  "upstreams": [
+    {
+      "license": "MIT",
+      "license_source": "frontmatter",
+      "name": "vercel-composition-patterns",
+      "path": "skills/composition-patterns",
+      "repo": "https://github.com/vercel-labs/agent-skills",
+      "sha": "5a37a6329fbad3666c3207392a6a7c0110e92efb"
+    },
+    {
+      "exclude_globs": [
+        "AGENTS.md"
+      ],
+      "license": "MIT",
+      "license_source": "frontmatter",
+      "name": "vercel-react-best-practices",
+      "path": "skills/react-best-practices",
+      "repo": "https://github.com/vercel-labs/agent-skills",
+      "sha": "5a37a6329fbad3666c3207392a6a7c0110e92efb"
+    }
+  ]
+}

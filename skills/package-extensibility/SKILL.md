@@ -1,4 +1,5 @@
 ---
+standalone: true
 name: package-extensibility
 version: 1.3.0
 last_updated: 2026-08-04
@@ -10,10 +11,12 @@ description: Use when extracting, refactoring, reviewing, or designing a package
 A reusable package has two independent freedoms, and a package can pass one while
 failing the other:
 
+<!-- ads:team-only -->
 - **Host freedom** — can a second host take this package *without* dragging a host
   layer in with it? Measured transitively over the dependency graph. Owned by
   `<AI_DEV_SHOP_ROOT>/skills/hexagonal-architecture/SKILL.md` and
   `<AI_DEV_SHOP_ROOT>/harness-engineering/sensors/dependency-structure.md`.
+<!-- /ads:team-only -->
 - **Extension freedom** — can a second host *change this package's behavior*
   without forking it? **That is what this skill measures.**
 
@@ -126,7 +129,9 @@ to *that* behavior. Code Inspection checks the sentence, not only the pass/fail.
 the sentence cannot be written, there is no probe.
 
 This mirrors `INT-9` in
+<!-- ads:team-only -->
 `<AI_DEV_SHOP_ROOT>/harness-engineering/quality/gate-validation-status.md`, which
+<!-- /ads:team-only -->
 governs the identical problem for tests generally — code that *executes* behavior
 it does not *verify* — and which resolves it the same way: "this is the one member
 of the closed set that leans on reviewer judgment — a real cost, accepted
@@ -172,7 +177,9 @@ weigh it, instead of inside it, where it silently changes the result.
 **4. The author does not own the measurement.**
 
 Custody follows the sensor model in
+<!-- ads:team-only -->
 `<AI_DEV_SHOP_ROOT>/harness-engineering/sensors/dependency-structure.md`: the
+<!-- /ads:team-only -->
 measured party must not author the measurement. **Code Inspection or the
 requesting host's owner authors the authoritative inventory and ledger.** The
 package author may submit candidate rows, probes, and diagnostics as an advisory
@@ -250,9 +257,11 @@ all three measures and their recipes**; they are named here, not restated:
    direct measure; comes free with the ledger.
 2. **Internal shotgun ratio** — the cost of adding one instance of the package's
    own primary abstraction.
+<!-- ads:team-only -->
 3. **Co-change coupling** — git-derived, and therefore owned by
    `<AI_DEV_SHOP_ROOT>/harness-engineering/sensors/change-history.md`, which
    computes it. Read its pairs as evidence; do not add a second git detector here.
+<!-- /ads:team-only -->
 
 ## Findings And Routing
 
@@ -277,7 +286,9 @@ routes `PASS_WITH_ADVISORIES` at most.
 
 **This skill holds no independent blocking authority.** It is inferential, not a
 detector-plus-threshold pair, so it is not registered in
+<!-- ads:team-only -->
 `<AI_DEV_SHOP_ROOT>/harness-engineering/quality/gate-validation-status.md` and has
+<!-- /ads:team-only -->
 no `unvalidated`→`validated` promotion path. Its ceiling is permanent by design,
 which is a weaker claim than the mechanical gates make — do not describe it as
 having parity with them.
@@ -343,7 +354,9 @@ and add one interaction pair exercising them together.
 ## Report Shape
 
 Write the ledger to
+<!-- ads:team-only -->
 `<ADS_MEMORY_ROOT>/reports/extensibility/EXT-<package>-<YYYY-MM-DD>.md` using the
+<!-- /ads:team-only -->
 template in `references/deviation-ledger.md`.
 
 When run inside a review, add this section to the existing code review report

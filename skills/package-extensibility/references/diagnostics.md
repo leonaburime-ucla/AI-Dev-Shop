@@ -336,7 +336,9 @@ new instance will cost a host at least that.
 **Co-change coupling:** files that historically change together but live in
 different modules is the empirical version of "related files should be grouped."
 It is git-derived and therefore belongs to
+<!-- ads:team-only -->
 `<AI_DEV_SHOP_ROOT>/harness-engineering/sensors/change-history.md`, which owns
+<!-- /ads:team-only -->
 git-derived signals. That sensor now computes it — see its Co-Change Coupling
 section for the definitions and the reference implementation. Read its pairs;
 do not add a second git detector inside this skill, because a rule with two

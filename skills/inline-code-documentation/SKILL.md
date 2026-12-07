@@ -1,4 +1,5 @@
 ---
+standalone: true
 name: inline-code-documentation
 description: Use when generating or updating code that must include language-appropriate inline documentation for functions, methods, classes, and modules.
 ---
@@ -37,5 +38,7 @@ description: Use when generating or updating code that must include language-app
 - Failure path:
   - if docs cannot be kept accurate in the same patch, the code is not ready for handoff
 - Examples:
+<!-- ads:team-only -->
   - `<AI_DEV_SHOP_ROOT>/agents/programmer/references/inline-documentation-examples.md`
+<!-- /ads:team-only -->
   - `<AI_DEV_SHOP_ROOT>/skills/tool-design/SKILL.md`

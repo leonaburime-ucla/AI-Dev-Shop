@@ -1,4 +1,5 @@
 ---
+standalone: true
 name: architecture-migration
 version: 1.0.0
 last_updated: 2026-02-22
@@ -13,7 +14,9 @@ Architecture migration moves an existing codebase from its current structure to 
 
 ## Inputs
 
+<!-- ads:team-only -->
 Load from `<ADS_MEMORY_ROOT>/reports/codebase-analysis/`:
+<!-- /ads:team-only -->
 - The relevant `ANALYSIS-*.md` report(s) — all parts if split
 - Also load `<AI_DEV_SHOP_ROOT>/skills/architecture-decisions/SKILL.md` for pattern selection
 - Also load `<AI_DEV_SHOP_ROOT>/skills/design-patterns/SKILL.md` for the target pattern's implementation details
@@ -98,8 +101,11 @@ Addresses: FLAW-002, FLAW-008
 ...
 ```
 
+<!-- ads:team-only -->
 ## Step 5 — Output Format
+<!-- /ads:team-only -->
 
+<!-- ads:team-only -->
 Save to `<ADS_MEMORY_ROOT>/reports/codebase-analysis/MIGRATION-<analysis-id>-<YYYY-MM-DD>.md`.
 
 ```markdown
@@ -186,6 +192,7 @@ After completing Phase [N], the codebase is ready to run new features through th
 full AI Dev Shop pipeline starting at the Spec Agent. Suggested first feature: [...]
 ```
 
+<!-- /ads:team-only -->
 ## Principles
 
 **Phase 0 if no tests**: Never migrate structure without tests covering current behavior. If coverage is absent, Phase 0 is: write characterization tests for the module as-is, then proceed.

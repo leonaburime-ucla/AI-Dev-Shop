@@ -1,4 +1,5 @@
 ---
+standalone: true
 name: hexagonal-architecture
 version: 1.0.0
 last_updated: 2026-03-05

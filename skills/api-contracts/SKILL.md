@@ -1,4 +1,5 @@
 ---
+standalone: true
 name: api-contracts
 version: 1.0.1
 last_updated: 2026-03-19

@@ -1,4 +1,5 @@
 ---
+standalone: true
 name: rag-ai-integration
 version: 1.0.0
 last_updated: 2026-02-26
@@ -28,7 +29,10 @@ RAG systems fail silently — they return plausible but wrong answers when retri
 
 - **pgvector (Postgres extension)**: suitable for < 1M vectors, existing Postgres infrastructure.
 - **Pinecone / Weaviate / Qdrant**: suitable for > 1M vectors or when dedicated vector ops needed.
+<!-- ads:team-only -->
 - **Supabase**: includes pgvector support — use when project already uses Supabase (see `<AI_DEV_SHOP_ROOT>/skills/supabase/SKILL.md`).
+<!-- /ads:team-only -->
+- **Supabase** supports pgvector. Use the `supabase-engineering` skill in the `database` plugin (when that plugin is enabled) if the project already uses Supabase.
 - **Index type**: HNSW preferred over IVFFlat for most use cases (better recall, slower build).
 
 ## Embedding Models
@@ -57,7 +61,7 @@ RAG systems fail silently — they return plausible but wrong answers when retri
 
 - **Retrieval quality**: precision@k (are retrieved chunks relevant?), recall@k (are all relevant chunks retrieved?).
 - **Generation quality**: faithfulness (does response contradict retrieved context?), answer relevance.
-- Use LLM-as-judge for automated evaluation — reference `<AI_DEV_SHOP_ROOT>/skills/evaluation/eval-rubrics.md`.
+- Use LLM-as-judge for automated evaluation — use the `agent-evaluation` skill for rubric design.
 - Establish baseline before tuning — cannot improve what you do not measure.
 - For model routing, prompt versioning, fallback chains, and AI cost guardrails, pair this skill with `<AI_DEV_SHOP_ROOT>/skills/llm-operations/SKILL.md`.
 

@@ -39,3 +39,5 @@ graphify-out/
 # embedded git repo; both are local inputs, never shared/committed)
 harness-engineering/retrieval-evals/real-code-comparison-open-design.md
 harness-engineering/retrieval-evals/benchmark-suite/fixtures/
+
+/agentic-plugins/.build/

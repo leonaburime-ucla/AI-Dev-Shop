@@ -1,4 +1,5 @@
 ---
+standalone: true
 name: theming
 version: 2.0.0
 last_updated: 2026-08-09

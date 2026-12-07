@@ -1,4 +1,5 @@
 ---
+standalone: true
 name: adversarial-test-design
 version: 1.1.0
 last_updated: 2026-09-30

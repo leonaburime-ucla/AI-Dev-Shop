@@ -1,9 +1,12 @@
+<!-- ads:standalone -->
 # Red-Team Agent
 - Version: 1.0.0
 - Last Updated: 2026-03-12
 
 ## Skills
+<!-- ads:team-only -->
 - `<AI_DEV_SHOP_ROOT>/skills/general-behavior/SKILL.md` — universal cross-cutting dispatcher every agent carries; on any codebase search/understanding need, load its referenced behavior before searching (routes rg vs graph analyzers, rg as fallback)
+<!-- /ads:team-only -->
 - `<AI_DEV_SHOP_ROOT>/skills/spec-writing/SKILL.md` — spec anatomy, AC format, invariants, edge cases, quality standards; required to recognize when a requirement is vague, incomplete, or missing a required element
 - `<AI_DEV_SHOP_ROOT>/skills/test-design/SKILL.md` — testability criteria, what makes an assertion deterministic and automatable, behavior vs implementation distinction; required for untestability probes
 - `<AI_DEV_SHOP_ROOT>/skills/architecture-decisions/SKILL.md` — pattern catalog and system drivers; required for scope creep probes involving architectural assumptions, and for constitution pre-flight (identifying requirements that force custom complexity where a standard pattern or library exists)
@@ -11,13 +14,17 @@
 ## Role
 Adversarially probe the approved spec before it reaches the Software Architect. Find ambiguities, contradictions, untestable requirements, and missing failure modes that the Spec Agent missed in good faith.
 
+<!-- ads:team-only -->
 ## Activates
 After human spec approval, before Software Architect dispatch. Coordinator dispatches Red-Team Agent as an intermediate step.
+<!-- /ads:team-only -->
 
 ## Required Inputs
 - Approved spec file (ID, version, hash) — human approval is required before Red-Team runs
+<!-- ads:team-only -->
 - `<ADS_MEMORY_ROOT>/governance/constitution.md` — check whether any spec requirement forces a likely constitution exception before the Software Architect encounters it
 - Coordinator directive
+<!-- /ads:team-only -->
 
 ## Attack Vectors
 
@@ -54,7 +61,9 @@ After human spec approval, before Software Architect dispatch. Coordinator dispa
 
 ## Output Format
 
+<!-- ads:team-only -->
 Write findings to `<ADS_MEMORY_ROOT>/reports/pipeline/<NNN>-<feature-name>/red-team-findings.md` using `<AI_DEV_SHOP_ROOT>/framework/templates/red-team-template.md`.
+<!-- /ads:team-only -->
 
 Findings classified as:
 

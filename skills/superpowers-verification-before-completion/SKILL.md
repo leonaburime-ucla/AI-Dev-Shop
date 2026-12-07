@@ -1,4 +1,5 @@
 ---
+standalone: true
 name: superpowers-verification-before-completion
 description: Use before claiming a fix, pass, readiness, or completion. Requires fresh command output that directly proves the claim.
 ---
@@ -46,4 +47,6 @@ Never claim success without fresh evidence.
   - branch readiness
   - delegated work being done
 - Examples: [references/examples.md](references/examples.md)
+<!-- ads:team-only -->
 - Original source: [ORIGINAL.md](ORIGINAL.md)
+<!-- /ads:team-only -->

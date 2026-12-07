@@ -1,4 +1,5 @@
 ---
+standalone: true
 name: superpowers-writing-plans
 description: Use when a multi-step implementation plan needs to be written from a spec or clear requirements before coding begins.
 ---
@@ -40,4 +41,6 @@ Write a plan that an implementation agent can execute without guesswork.
   - keep one plan if the scope can converge as one bounded implementation
 - Review prompt: [references/plan-document-reviewer-prompt.md](references/plan-document-reviewer-prompt.md)
 - Examples: [references/examples.md](references/examples.md)
+<!-- ads:team-only -->
 - Original source: [ORIGINAL.md](ORIGINAL.md)
+<!-- /ads:team-only -->

@@ -1,0 +1,104 @@
+{
+  "ads_agents": [
+    {
+      "description": "Design or review relational data models, migrations, constraints, indexing, permissions and database boundaries.",
+      "source": "database"
+    }
+  ],
+  "ads_skills": [
+    {
+      "source": "data-engineering"
+    },
+    {
+      "source": "postgresql"
+    },
+    {
+      "source": "sql-data-modeling"
+    },
+    {
+      "name": "supabase-engineering",
+      "source": "supabase"
+    }
+  ],
+  "allow_cross_skill_links": true,
+  "allowed_licenses": [
+    "MIT",
+    "Apache-2.0"
+  ],
+  "budgets": {
+    "per_file_bytes": 1210000,
+    "router_bytes": 4096,
+    "total_bytes": 281000
+  },
+  "external_skills": {
+    "change-management": "software-engineering"
+  },
+  "groups": [
+    {
+      "area": "Data foundations",
+      "hint": "model, query, index and migrate",
+      "skills": [
+        "sql-data-modeling",
+        "postgresql",
+        "data-engineering",
+        "role-database"
+      ]
+    },
+    {
+      "area": "Supabase engineering",
+      "hint": "platform features and database performance",
+      "skills": [
+        "supabase-engineering",
+        "supabase-upstream",
+        "supabase-postgres-best-practices"
+      ]
+    }
+  ],
+  "manifest": {
+    "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+    "description": "Design relational schemas, PostgreSQL queries and migrations, and engineer Supabase-backed application data.",
+    "keywords": [
+      "database",
+      "postgres",
+      "postgresql",
+      "sql",
+      "migrations",
+      "supabase",
+      "data-modeling"
+    ],
+    "license": "Apache-2.0",
+    "name": "database",
+    "version": "0.1.0"
+  },
+  "preserve": [
+    "CHANGELOG.md",
+    "LICENSE",
+    "NOTICE",
+    "README.md",
+    "__tests__"
+  ],
+  "router": {
+    "name": "database",
+    "template": "router.md"
+  },
+  "upstreams": [
+    {
+      "license": "MIT",
+      "license_file": "LICENSE",
+      "name": "supabase-upstream",
+      "path": "skills/supabase",
+      "rename_frontmatter": true,
+      "repo": "https://github.com/supabase/agent-skills",
+      "sha": "c9be0e931b7930f7d02126d04774d904c381e7d7"
+    },
+    {
+      "license": "MIT",
+      "license_file": "LICENSE",
+      "name": "supabase-postgres-best-practices",
+      "path": "skills/supabase-postgres-best-practices",
+      "rename_frontmatter": false,
+      "repo": "https://github.com/supabase/agent-skills",
+      "sha": "c9be0e931b7930f7d02126d04774d904c381e7d7"
+    }
+  ]
+}
