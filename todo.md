@@ -35,6 +35,8 @@ Items marked **[PARTIAL]** have foundational work already in this repo.
 - Critical Internal Constraints (CIC) Skill Eval: **OPEN** (skill v1.1.0 shipped: debate-designed, 3-round `/audit-work` PASS, Fable amendments landed; needs a behavioral eval before the pipeline relies on it — see detailed item below)
 - Code-Quality Metrics — Round-5 Cowork Hardening: **DONE 2026-08-29** (both PARTIAL items closed via `/cowork`; 311 tests, `run-all.sh ci` green; 6 Codex blockers found and fixed across 2 verification passes — see detailed item below)
 - Evaluate `griffe` as a Replacement for `api_surface.py`: **OPEN / HIGH PRIORITY** (the debt the "search open source first" rule exposed: 4 audit rounds + ~26 defects hand-rolling what `griffe`/`radon`/`code-maat` already do — see detailed item below)
+- Remove Downstream-Project Content: **OPEN** (move the project-specific theme-authoring skill out, genericise the remaining mentions — see detailed item below)
+- Testing-Mistakes Catalog Enforcement: **OPEN** (checklist exists but is self-attested; add lint for mechanical families, per-test evidence record + validator, executed mutations, independent reviewer — see detailed item below)
 
 ---
 
@@ -639,6 +641,29 @@ Items marked **[PARTIAL]** have foundational work already in this repo.
 - Require anti-pattern findings to be reported in handoff summaries with location, impact, and remediation route.
 - Treat repeated unresolved anti-patterns as escalation candidates instead of silently continuing.
 
+### Testing-Mistakes Catalog Enforcement **[OPEN]**
+**What it is:** `skills/adversarial-test-design/references/testing-mistakes.md` (39 entries F1–F7 + watch list W1–W6) already has the process — One Question, "What I'm about to test" index, 12-item Author Checklist, Review Protocol — and TDD/QA-E2E/Code Inspection are told to run it (`agents/tdd/skills.md:59`). But compliance is self-attested, so an agent can skip entries with no trace.
+**Why it matters:**
+- **No evidence:** "run the Author Checklist" is an instruction, not a gate; checked and skipped look identical.
+- **Self-checking:** the agent that wrote the test also checks it (110 self-written tests caught 0 of 14 defects).
+- **Context size:** the catalog is ~4,000 lines and loaded whole; mid-file entries get skimmed even though the index narrows the list to ~4–7.
+- **Oracle usually off:** the mutation sensor (`harness-engineering/sensors/mutation-quality.md`) is `inactive` unless the host declares a `mutation_tests` slot, so nothing independently checks the One Question.
+**What to add (cheapest first):**
+- **Lint the mechanical families.** Search OSS first — adopt existing ESLint Vitest/Jest plugin rules (e.g. `expect-expect`, `no-conditional-expect`, `prefer-called-with`) and pytest equivalents rather than hand-rolling. Targets: F5.1 (assertion inside conditional/loop), F5.5 (`catch` around `expect`), F7.4 (retry config), F7.6 (unrestored spies), F7.7 (unpinned `Date.now`/`Math.random`), F1.1 (loose matchers like `toBeTruthy`/`expect.any`), F2.1/F2.5 (bare `toHaveBeenCalled()`, partial). Map each rule to its entry ID.
+- **Per-test evidence record + validator.** Replace "run the checklist" with a required record per new/changed test: index row(s) used; disposition per entry in that row (pass, or N/A + reason from the entry's "When it doesn't apply"); the named mutation and the red test output after applying it. A validator fails when a changed test has no record or an entry in its row has no disposition.
+- **A real mutation is the proof.** For judgment families (F3, F4, F6), a named mutation doesn't count until it has been run. With no `mutation_tests` slot, the agent applies the one-line edit by hand, runs the test, pastes the failure, and reverts.
+- **Independent reviewer.** Code Inspection — ideally a different model — runs the Review Protocol on the test code before seeing the author's record, then diffs against it; disagreements are the findings.
+- **Load only the relevant entries.** After choosing the index row, load only those entries (split the file or extract sections by ID) instead of all 4,000 lines.
+
+### Remove Downstream-Project Content From the Toolkit **[OPEN]**
+**What it is:** AI-Dev-Shop is a public repo that ships to every project, so it should not name downstream projects. One downstream project's content is still tracked.
+**What to remove or genericise:**
+- The project-specific theme-authoring skill under `skills/` (whole skill): move it into that project's repo.
+- Its `framework/routing/skills-registry.md` row.
+- `skills/package-extensibility/references/deviation-ledger.md` worked example (~lines 279–291): replace the named downstream host with a generic one.
+- The downstream-project asides in `harness-engineering/validators/validate_slash_command_parity.py` and `framework/slash-commands/claude-code-builtins.txt`.
+**Done when:** a `git grep -i` for each downstream project name returns nothing and `run-all.sh ci` passes.
+
 ### Programmer Ambient Fast-Feedback Testing **[DONE]**
 **Completed.** Policy at `harness-engineering/quality/programmer-fast-feedback.md`. Defines watcher scope, signal-only payloads (40-line max, 120-char errors), debounce (10s), stable-failure alerts (2 consecutive), alert budget (3/15min), suppression state machine, stale-watcher resets, and clear TestRunner boundary.
 **Remaining:** Wire into `agents/programmer/skills.md` as conditional awareness and update coordination docs.
@@ -677,8 +702,8 @@ Items marked **[PARTIAL]** have foundational work already in this repo.
 ## Polish
 
 ### Spec-Kit Command Contract Parity **[PARTIAL]**
-**What it is:** Command files (`.claude/commands/`) currently lack machine-readable frontmatter. Spec-kit's command format includes `handoffs:` and `scripts:` fields that enable automated contract validation — e.g., checking that `/plan` references an approved spec before executing.
-**Current state:** Command files exist in `framework/slash-commands/` (including `spec`, `clarify`, `plan`, `tasks`, `implement`, `review`, `consensus`, `agent`). Frontmatter contracts are still not present.
+**What it is:** Command files (`.claude/commands/`) currently lack machine-readable frontmatter. Spec-kit's command format includes `handoffs:` and `scripts:` fields that enable automated contract validation — e.g., checking that `/architect` references an approved spec before executing.
+**Current state:** Command files exist in `framework/slash-commands/` (including `spec`, `clarify`, `architect`, `breakdown`, `implement`, `code-inspection`, `consensus`, `agent`). Frontmatter contracts are still not present.
 **What to add:**
 - Frontmatter schema for command files — `description`, `requires`, `handoffs`, `produces`, and optional `mode`
 - Update all command files in `framework/slash-commands/` to include frontmatter
