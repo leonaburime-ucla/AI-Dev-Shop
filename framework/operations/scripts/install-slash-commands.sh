@@ -10,10 +10,35 @@
 #   IDENTICAL same name, byte-identical content                    -> already installed, skip
 #   CONFLICT  same name, DIFFERENT content                         -> would override; needs a decision
 #   UNSAFE    target is a symlink / dir / non-regular file         -> never touched
+#   CLASH     source name is a Claude Code built-in command/skill  -> NEVER installed: a project
+#             command shadows the built-in. --overwrite and --only cannot override it.
 # Plus a user-level note: a same-named command in ~/.claude/commands is compared
 # and flagged user-dup (same), USER-SHADOW (different), or USER-UNSAFE (symlink/
 # non-regular). NEW installs are atomic create-if-absent (no clobber under races);
 # conflict overwrites back up the original to a UNIQUE mktemp file first.
+#
+# CLASH guard: names come from framework/slash-commands/claude-code-builtins.txt
+# (one per line, `#` comments). A missing or empty list fails closed (exit 2).
+# --install still does all the safe work, then exits 1 if any selected source CLASHed.
+#
+# Pruning: commands ADS installed earlier that no longer exist in source. Candidates
+# are manifest names with no source file plus the old names in
+# framework/slash-commands/retired-commands.txt (`<old> <new>`; covers installs that
+# predate the manifest). A name that still exists in source is never pruned.
+#   STALE          content provably ADS-owned: sha256 = manifest hash, or git blob = a
+#                  historical toolkit version of framework/slash-commands/<name>.md or
+#                  .claude/commands/<name>.md -> --install removes it (reproducible; no backup)
+#   STALE-MODIFIED anything else -> kept. Removed only by --install --overwrite --only <name>
+#                  (named explicitly), after a unique *.ads-bak.* backup.
+#   UNSAFE         symlink / dir / non-regular target -> never touched
+# An absent target needs nothing (its manifest entry is dropped). --only scopes pruning
+# too, and accepts retired/manifest names: --only plan prunes just /plan.
+#
+# Ownership manifest: --install writes <target>/.ads-installed-commands atomically
+# (`<name> <sha256>` per line) for every source command now byte-identical in the
+# target, keeping older entries whose file still exists. Claude Code loads only *.md
+# from .claude/commands, so the dotfile is inert. A symlinked/non-regular manifest is
+# never read or written (--install then exits 1).
 #
 # This is Claude Code-specific: only Claude Code reads <host>/.claude/commands/.
 # Host resolution is name-agnostic and identical to ads-initialization.sh:
@@ -21,13 +46,15 @@
 #
 # Usage:
 #   install-slash-commands.sh --check                      # report only (no writes)
-#   install-slash-commands.sh --install                    # install NEW; skip CONFLICT/project
+#   install-slash-commands.sh --install                    # install NEW, prune STALE; skip CONFLICT/project
 #   install-slash-commands.sh --install --overwrite        # also replace CONFLICTs (unique backups)
 #   install-slash-commands.sh --install --include-project  # also install gstack-* commands
 #   install-slash-commands.sh --install --overwrite --only code-inspection  # exact scope (repeatable)
+#   install-slash-commands.sh --install --overwrite --only plan  # remove a STALE-MODIFIED /plan (backup)
 #   install-slash-commands.sh --host-dir /path/to/host ... # explicit host root
 #
-# Default action with no flags is --check (safe).
+# Default action with no flags is --check (safe). Exit: 0 ok; 1 a write failed, or
+# --install refused a CLASH; 2 bad usage or failed precondition (e.g. missing list).
 
 set -uo pipefail
 
@@ -52,7 +79,7 @@ while [ "$#" -gt 0 ]; do
       if [ "$#" -lt 2 ]; then echo "install-slash-commands: --host-dir requires a path" >&2; exit 2; fi
       host_override="$2"; shift 2 ;;
     -h|--help)
-      sed -n '2,33p' "$0" | sed 's/^# \{0,1\}//'
+      sed -n '2,57p' "$0" | sed 's/^# \{0,1\}//'
       exit 0 ;;
     *) echo "install-slash-commands: unknown argument: $1" >&2; exit 2 ;;
   esac
@@ -92,6 +119,9 @@ done
 
 src_dir="$ads_root/framework/slash-commands"
 dst_dir="$host_dir/.claude/commands"
+manifest="$dst_dir/.ads-installed-commands"
+builtins_file="$src_dir/claude-code-builtins.txt"
+retired_file="$src_dir/retired-commands.txt"
 if [ -n "${HOME:-}" ]; then user_dir="$HOME/.claude/commands"; else user_dir=""; fi
 
 # Refuse to write through a symlinked or non-directory .claude / commands path.
@@ -115,27 +145,157 @@ fi
 
 is_project_cmd() { case "$1" in gstack-*) return 0 ;; *) return 1 ;; esac; }
 
+# Exact membership: every element compared whole (no delimiter-joined strings).
+# Callers pass arrays as ${a[@]+"${a[@]}"} so an empty array is safe under set -u
+# on bash 3.2.
+in_array() {  # args: needle elem... -> 0 if some elem equals needle
+  local needle="$1" x; shift
+  for x in "$@"; do [ "$x" = "$needle" ] && return 0; done
+  return 1
+}
+# A prune candidate name becomes a path ($dst_dir/<name>.md), so names read from
+# the retired list or the manifest must be a single plain path component.
+valid_name() {
+  case "$1" in ''|[![:alnum:]]*|*[![:alnum:]._-]*) return 1 ;; esac
+  return 0
+}
+valid_hash() {
+  [ "${#1}" -eq 64 ] || return 1
+  case "$1" in *[!0-9a-f]*) return 1 ;; esac
+  return 0
+}
+# Normalised list lines: strip `#` comments, drop blanks, print "<f1> <f2>".
+read_list() { LC_ALL=C awk '{ sub(/#.*/, ""); if (NF >= 1) print $1, $2 }' "$1"; }
+
+# --- sha256 tool (fail closed: the manifest cannot be written or trusted without it)
+if command -v shasum >/dev/null 2>&1; then sha_tool="shasum"
+elif command -v sha256sum >/dev/null 2>&1; then sha_tool="sha256sum"
+else
+  echo "install-slash-commands: need shasum or sha256sum to verify install ownership; refusing" >&2
+  exit 2
+fi
+sha256_file() {  # args: file -> prints lowercase hex digest
+  local h
+  if [ "$sha_tool" = "shasum" ]; then h="$(shasum -a 256 < "$1" 2>/dev/null)" || return 1
+  else h="$(sha256sum < "$1" 2>/dev/null)" || return 1; fi
+  h="${h%% *}"
+  valid_hash "$h" || return 1
+  printf '%s' "$h"
+}
+
+# --- built-in names (CLASH guard; fail closed) ------------------------------
+builtins=()
+if [ ! -f "$builtins_file" ] || [ ! -r "$builtins_file" ]; then
+  echo "install-slash-commands: built-in name list missing or unreadable: $builtins_file" >&2
+  echo "  refusing to run without the CLASH guard (a project command can shadow a Claude Code built-in)." >&2
+  exit 2
+fi
+while read -r b _rest; do
+  [ -n "$b" ] && builtins+=("$b")
+done < <(read_list "$builtins_file")
+if [ "${#builtins[@]}" -eq 0 ]; then
+  echo "install-slash-commands: built-in name list has no names: $builtins_file (refusing; fail closed)" >&2
+  exit 2
+fi
+is_builtin() { in_array "$1" "${builtins[@]}"; }
+
+# --- retired names (<old> <new>; fail closed like the built-in list) ---------
+retired_old=(); retired_new=()
+if [ ! -f "$retired_file" ] || [ ! -r "$retired_file" ]; then
+  echo "install-slash-commands: retired-command list missing or unreadable: $retired_file (refusing; fail closed)" >&2
+  exit 2
+fi
+while read -r o nw _rest; do
+  [ -n "$o" ] || continue
+  if ! valid_name "$o"; then
+    echo "install-slash-commands: ignoring malformed retired-commands entry: $o" >&2; continue
+  fi
+  if [ -n "$nw" ] && ! valid_name "$nw"; then
+    echo "install-slash-commands: ignoring malformed replacement name for /$o: $nw" >&2; nw=""
+  fi
+  retired_old+=("$o"); retired_new+=("$nw")
+done < <(read_list "$retired_file")
+retired_replacement() {  # args: name -> prints replacement name (may be empty)
+  local i=0
+  while [ "$i" -lt "${#retired_old[@]}" ]; do
+    if [ "${retired_old[$i]}" = "$1" ]; then printf '%s' "${retired_new[$i]}"; return 0; fi
+    i=$((i + 1))
+  done
+  return 1
+}
+
+# --- ownership manifest (read) ---------------------------------------------
+man_names=(); man_hashes=(); manifest_state="absent"
+if [ -L "$manifest" ] || { [ -e "$manifest" ] && [ ! -f "$manifest" ]; }; then
+  manifest_state="UNSAFE"
+  echo "install-slash-commands: manifest is a symlink/non-regular file; ignoring it: $manifest" >&2
+elif [ -f "$manifest" ]; then
+  manifest_state="present"
+  while read -r mn mh _rest; do
+    [ -n "$mn" ] || continue
+    if ! valid_name "$mn" || ! valid_hash "$mh"; then
+      echo "install-slash-commands: ignoring malformed manifest line: $mn" >&2; continue
+    fi
+    in_array "$mn" ${man_names[@]+"${man_names[@]}"} && continue
+    man_names+=("$mn"); man_hashes+=("$mh")
+  done < <(read_list "$manifest")
+fi
+manifest_hash() {  # args: name -> prints recorded sha256 (empty if none)
+  local i=0
+  while [ "$i" -lt "${#man_names[@]}" ]; do
+    if [ "${man_names[$i]}" = "$1" ]; then printf '%s' "${man_hashes[$i]}"; return 0; fi
+    i=$((i + 1))
+  done
+  return 1
+}
+
+# Git history is only an ownership oracle when the toolkit itself is in a repo.
+ads_git=false
+if command -v git >/dev/null 2>&1 && git -C "$ads_root" rev-parse --git-dir >/dev/null 2>&1; then
+  ads_git=true
+fi
+git_history_has_blob() {  # args: name blob -> 0 if blob is any committed toolkit version
+  [ "$ads_git" = true ] || return 1
+  git --literal-pathspecs -C "$ads_root" log --all -m --format= --raw --no-abbrev -- \
+      "framework/slash-commands/$1.md" ".claude/commands/$1.md" 2>/dev/null \
+    | LC_ALL=C awk -v b="$2" '$1 ~ /^:/ && ($3 == b || $4 == b) { f = 1 } END { exit f ? 0 : 1 }'
+}
+
+# --- source + prune candidate sets -----------------------------------------
+src_names=()
+for f in "$src_dir"/*.md; do
+  [ -e "$f" ] || continue
+  b="$(basename "$f")"; [ "$b" = "README.md" ] && continue
+  src_names+=("${b%.md}")
+done
+is_source() { in_array "$1" ${src_names[@]+"${src_names[@]}"}; }
+
+prune_names=()
+while read -r pn; do
+  [ -n "$pn" ] && prune_names+=("$pn")
+done < <(
+  { [ "${#man_names[@]}" -gt 0 ] && printf '%s\n' "${man_names[@]}"
+    [ "${#retired_old[@]}" -gt 0 ] && printf '%s\n' "${retired_old[@]}"; } | LC_ALL=C sort -u
+)
+# A name still shipped in source is never pruned.
+kept=()
+for pn in ${prune_names[@]+"${prune_names[@]}"}; do is_source "$pn" || kept+=("$pn"); done
+prune_names=(${kept[@]+"${kept[@]}"})
+
 # --only is an exact set; validate every requested name equals a real source
-# basename. An exact per-name loop (not a space-delimited membership string)
-# avoids a value spanning two adjacent names — e.g. "code-inspection consensus" —
-# passing validation while selecting nothing.
+# basename or a prune candidate. An exact per-name loop (not a space-delimited
+# membership string) avoids a value spanning two adjacent names — e.g.
+# "code-inspection consensus" — passing validation while selecting nothing.
 if [ "${#only_names[@]}" -gt 0 ]; then
   for n in "${only_names[@]}"; do
-    found=false
-    for f in "$src_dir"/*.md; do
-      [ -e "$f" ] || continue
-      b="$(basename "$f")"; [ "$b" = "README.md" ] && continue
-      if [ "${b%.md}" = "$n" ]; then found=true; break; fi
-    done
-    if [ "$found" != true ]; then
-      echo "install-slash-commands: --only: no such command: /$n" >&2; exit 2
+    if ! is_source "$n" && ! in_array "$n" ${prune_names[@]+"${prune_names[@]}"}; then
+      echo "install-slash-commands: --only: no such command (not in source, retired list, or manifest): /$n" >&2; exit 2
     fi
   done
 fi
 selected() {
   [ "${#only_names[@]}" -eq 0 ] && return 0
-  local x; for x in "${only_names[@]}"; do [ "$x" = "$1" ] && return 0; done
-  return 1
+  in_array "$1" "${only_names[@]}"
 }
 
 # classify a project-level target path
@@ -144,6 +304,36 @@ classify() {  # -> NEW|IDENTICAL|CONFLICT|UNSAFE  (args: src target)
   if [ -L "$t" ] || { [ -e "$t" ] && [ ! -f "$t" ]; }; then echo "UNSAFE"; return; fi
   if [ ! -e "$t" ]; then echo "NEW"; return; fi
   if cmp -s "$s" "$t"; then echo "IDENTICAL"; else echo "CONFLICT"; fi
+}
+
+# classify a prune candidate's target; sets stale_status + stale_why
+classify_stale() {  # -> ABSENT|UNSAFE|STALE|STALE-MODIFIED  (args: name)
+  local n="$1" t="$dst_dir/$1.md" h mh blob
+  stale_why=""
+  if [ -L "$t" ] || { [ -e "$t" ] && [ ! -f "$t" ]; }; then
+    stale_status="UNSAFE"; stale_why="symlink/non-regular — never touched"; return
+  fi
+  if [ ! -e "$t" ]; then stale_status="ABSENT"; return; fi
+  h="$(sha256_file "$t")" || h=""
+  mh="$(manifest_hash "$n")" || mh=""
+  if [ -n "$h" ] && [ -n "$mh" ] && [ "$h" = "$mh" ]; then
+    stale_status="STALE"; stale_why="ADS-owned (matches install manifest)"; return
+  fi
+  if [ "$ads_git" = true ] && [ -r "$t" ]; then
+    blob="$(git -C "$ads_root" hash-object --stdin < "$t" 2>/dev/null)" || blob=""
+    if [ -n "$blob" ] && git_history_has_blob "$n" "$blob"; then
+      stale_status="STALE"; stale_why="ADS-owned (matches toolkit git history)"; return
+    fi
+  fi
+  stale_status="STALE-MODIFIED"; stale_why="not provably ADS-owned (local edits?)"
+}
+stale_notes() {  # args: name -> prints the NOTES column for a prune row
+  local n="$1" r out="$stale_why"
+  r="$(retired_replacement "$n")" || r=""
+  if [ -n "$r" ]; then out="$out; renamed → /$r"
+  elif ! in_array "$n" ${retired_old[@]+"${retired_old[@]}"}; then out="$out; removed from source"; fi
+  is_builtin "$n" && out="$out; shadows built-in /$n"
+  printf '%s' "$out"
 }
 
 # atomic create-if-absent via hardlink: never clobbers an existing target.
@@ -176,15 +366,64 @@ backup_target() {  # args: target -> prints backup path on success
   if cp -p "$t" "$bak"; then printf '%s' "$bak"; return 0; fi
   rm -f "$bak" 2>/dev/null; return 1
 }
+# remove a pruned target; verifies it is gone
+remove_target() {  # args: target
+  rm -f -- "$1" 2>/dev/null || return 1
+  [ ! -e "$1" ] && [ ! -L "$1" ]
+}
+# atomic manifest rewrite: every source command now byte-identical in the target,
+# plus earlier entries whose target still exists (unresolved prune / unsafe / kept).
+# returns 0 written or unchanged, 1 error
+write_manifest() {
+  local n t h i tmp body=""
+  for n in ${src_names[@]+"${src_names[@]}"}; do
+    t="$dst_dir/$n.md"
+    if [ -f "$t" ] && [ ! -L "$t" ] && cmp -s "$src_dir/$n.md" "$t"; then
+      h="$(sha256_file "$t")" || return 1
+      body="${body}${n} ${h}
+"
+    fi
+  done
+  i=0
+  while [ "$i" -lt "${#man_names[@]}" ]; do
+    n="${man_names[$i]}"; t="$dst_dir/$n.md"
+    case "
+$body" in *"
+$n "*) ;; *)
+      if [ -e "$t" ] || [ -L "$t" ]; then body="${body}${n} ${man_hashes[$i]}
+"; fi ;;
+    esac
+    i=$((i + 1))
+  done
+  body="$(printf '%s' "$body" | LC_ALL=C sort)"
+  manifest_text() {
+    echo "# AI Dev Shop ownership manifest — written by install-slash-commands.sh; do not edit."
+    echo "# <command-name> <sha256 of the installed .md>. Lets a later run prune a command"
+    echo "# ADS installed once its source is renamed or removed. Not loaded by Claude Code."
+    if [ -n "$body" ]; then printf '%s\n' "$body"; fi
+  }
+  if [ -L "$manifest" ] || { [ -e "$manifest" ] && [ ! -f "$manifest" ]; }; then return 1; fi
+  # Unchanged -> no write at all (not even a temp file), so a re-run is a true no-op.
+  if [ -f "$manifest" ] && manifest_text | cmp -s - "$manifest"; then return 0; fi
+  tmp="$(mktemp "${manifest}.tmp.XXXXXX" 2>/dev/null)" || return 1
+  manifest_text > "$tmp" || { rm -f "$tmp" 2>/dev/null; return 1; }
+  if ! mv -f "$tmp" "$manifest"; then rm -f "$tmp" 2>/dev/null; return 1; fi
+  [ -f "$manifest" ] && [ ! -L "$manifest" ]
+}
 
 echo "Host root: $host_dir"
 echo "Target   : $dst_dir"
 [ "${#only_names[@]}" -gt 0 ] && echo "Filter   : --only ${only_names[*]}"
+case "$manifest_state" in
+  present) echo "Manifest : $manifest (${#man_names[@]} entries)" ;;
+  UNSAFE)  echo "Manifest : UNSAFE (symlink/non-regular) — ignored, never written: $manifest" ;;
+  *)       echo "Manifest : none yet (written by --install)" ;;
+esac
 echo ""
 printf '%-22s %-10s %-9s %s\n' "COMMAND" "STATUS" "SCOPE" "NOTES"
 printf '%-22s %-10s %-9s %s\n' "-------" "------" "-----" "-----"
 
-new=0; identical=0; conflict=0; unsafe=0; project_sel=0; user_shadow=0
+new=0; identical=0; conflict=0; unsafe=0; clash=0; project_sel=0; user_shadow=0
 
 for f in "$src_dir"/*.md; do
   [ -e "$f" ] || continue
@@ -212,7 +451,14 @@ for f in "$src_dir"/*.md; do
     fi
   fi
 
-  if [ "$scope" = "project" ] && [ "$include_project" != true ]; then
+  if is_builtin "$name"; then
+    # CLASH outranks every other status and every flag: never installed.
+    [ -n "$notes" ] && notes="$notes; "
+    notes="${notes}shadows Claude Code built-in /$name — never installed; rename the source"
+    [ "$status" != "NEW" ] && notes="$notes; target already has $base ($status) — remove it manually"
+    status="CLASH"
+    clash=$((clash + 1))
+  elif [ "$scope" = "project" ] && [ "$include_project" != true ]; then
     project_sel=$((project_sel + 1))
     [ -n "$notes" ] && notes="$notes; "
     notes="${notes}needs --include-project"
@@ -228,9 +474,32 @@ for f in "$src_dir"/*.md; do
   printf '%-22s %-10s %-9s %s\n' "/$name" "$status" "$scope" "$notes"
 done
 
+# --- stale (prune) report ----------------------------------------------------
+p_stale=0; p_modified=0; p_unsafe=0; p_rows=""
+for n in ${prune_names[@]+"${prune_names[@]}"}; do
+  selected "$n" || continue
+  classify_stale "$n"
+  case "$stale_status" in
+    ABSENT) continue ;;
+    STALE) p_stale=$((p_stale + 1)) ;;
+    STALE-MODIFIED) p_modified=$((p_modified + 1)) ;;
+    UNSAFE) p_unsafe=$((p_unsafe + 1)) ;;
+  esac
+  p_rows="${p_rows}$(printf '%-22s %-15s %s' "/$n" "$stale_status" "$(stale_notes "$n")")
+"
+done
 echo ""
-echo "Actionable now: ${new} new to install, ${identical} identical (skip), ${conflict} conflict, ${unsafe} unsafe (never touched)."
+if [ -n "$p_rows" ]; then
+  echo "Stale installed commands (ADS installed them; no longer in source):"
+  printf '%-22s %-15s %s\n' "COMMAND" "STATUS" "NOTES"
+  printf '%-22s %-15s %s\n' "-------" "------" "-----"
+  printf '%s' "$p_rows"
+  echo ""
+fi
+
+echo "Actionable now: ${new} new to install, ${identical} identical (skip), ${conflict} conflict, ${unsafe} unsafe (never touched), ${clash} clash (refused)."
 echo "Held back: ${project_sel} project-specific (need --include-project), ${user_shadow} user-level shadow(s) to review."
+echo "Prune: ${p_stale} stale (ADS-owned; --install removes), ${p_modified} stale-modified (kept), ${p_unsafe} unsafe (never touched)."
 if [ "$conflict" -gt 0 ]; then
   if [ "$overwrite" = true ]; then
     echo "Conflicts WILL be overwritten (--overwrite set); each original is backed up to a unique *.ads-bak.* file."
@@ -240,6 +509,14 @@ if [ "$conflict" -gt 0 ]; then
   fi
 fi
 [ "$unsafe" -gt 0 ] && echo "UNSAFE targets (symlink/dir/non-regular) are never written — inspect them manually."
+if [ "$clash" -gt 0 ]; then
+  echo "CLASH: ${clash} source command(s) reuse a Claude Code built-in name and are NEVER installed"
+  echo "  (a project command shadows the built-in; no flag overrides this). Rename the source;"
+  echo "  --install does the safe work and then exits 1."
+fi
+if [ "$p_modified" -gt 0 ]; then
+  echo "STALE-MODIFIED files are kept. Remove one with --install --overwrite --only <name> (unique *.ads-bak.* backup first)."
+fi
 
 if [ "$mode" = "check" ]; then
   echo ""
@@ -253,6 +530,7 @@ if ! mkdir -p "$dst_dir" 2>/dev/null || [ -L "$dst_dir" ]; then
   exit 1
 fi
 installed=0; already=0; skipped_conflict=0; skipped_project=0; skipped_unsafe=0; failed=0
+refused_clash=0; pruned=0; kept_modified=0; prune_unsafe=0
 
 for f in "$src_dir"/*.md; do
   [ -e "$f" ] || continue
@@ -261,6 +539,11 @@ for f in "$src_dir"/*.md; do
   name="${base%.md}"
   selected "$name" || continue
   target="$dst_dir/$base"
+
+  if is_builtin "$name"; then
+    echo "REFUSED CLASH: /$name is a Claude Code built-in name; not installing $target" >&2
+    refused_clash=$((refused_clash + 1)); continue
+  fi
 
   if is_project_cmd "$base" && [ "$include_project" != true ]; then
     skipped_project=$((skipped_project + 1)); continue
@@ -295,11 +578,59 @@ for f in "$src_dir"/*.md; do
   esac
 done
 
+# Prune: re-classify each candidate immediately before acting on it.
+for n in ${prune_names[@]+"${prune_names[@]}"}; do
+  selected "$n" || continue
+  target="$dst_dir/$n.md"
+  classify_stale "$n"
+  case "$stale_status" in
+    ABSENT) ;;
+    UNSAFE)
+      echo "skip UNSAFE stale target (symlink/non-regular): $target" >&2
+      prune_unsafe=$((prune_unsafe + 1)) ;;
+    STALE)
+      if remove_target "$target"; then
+        pruned=$((pruned + 1)); echo "removed stale $target ($stale_why)"
+      else echo "FAILED to remove stale: $target" >&2; failed=$((failed + 1)); fi ;;
+    STALE-MODIFIED)
+      # Retired names are generic (plan, tasks, code-review): a host may own an
+      # unrelated command by that name, so a blanket --overwrite never deletes one.
+      if [ "$overwrite" = true ] && [ "${#only_names[@]}" -gt 0 ]; then
+        bak="$(backup_target "$target")"
+        if [ -z "$bak" ]; then
+          echo "FAILED to back up, NOT removing: $target" >&2; failed=$((failed + 1))
+        elif remove_target "$target"; then
+          pruned=$((pruned + 1)); echo "removed stale-modified $target (backup: $bak)"
+        else
+          echo "FAILED to remove (backup kept at $bak): $target" >&2; failed=$((failed + 1))
+        fi
+      else
+        kept_modified=$((kept_modified + 1))
+      fi ;;
+  esac
+done
+
+if [ "$manifest_state" = "UNSAFE" ]; then
+  echo "FAILED to record ownership: manifest is a symlink/non-regular file: $manifest" >&2
+  failed=$((failed + 1))
+elif ! write_manifest; then
+  echo "FAILED to write ownership manifest: $manifest" >&2
+  failed=$((failed + 1))
+fi
+
 echo ""
 echo "Installed ${installed}, already present ${already}, conflicts skipped ${skipped_conflict}, project skipped ${skipped_project}, unsafe skipped ${skipped_unsafe}, failed ${failed}."
+echo "Pruned ${pruned}, stale-modified kept ${kept_modified}, stale unsafe skipped ${prune_unsafe}, clash refused ${refused_clash}."
 echo "Target: $dst_dir"
 if [ "$skipped_conflict" -gt 0 ]; then
   echo "Re-run with --overwrite (optionally --only <command>) to replace specific conflicts."
 fi
+if [ "$kept_modified" -gt 0 ]; then
+  echo "Remove a kept stale-modified command with --install --overwrite --only <name> (backed up first)."
+fi
 [ "$failed" -gt 0 ] && exit 1
+if [ "$refused_clash" -gt 0 ]; then
+  echo "Exit 1: refused ${refused_clash} CLASH command(s) that would shadow a Claude Code built-in." >&2
+  exit 1
+fi
 exit 0

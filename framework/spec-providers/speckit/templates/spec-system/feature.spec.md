@@ -214,7 +214,7 @@ The Spec Agent completes this. The Coordinator verifies before routing.
 - [ ] traceability.spec.md complete (after implementation — or marked "pending implementation")
 - [ ] spec-manifest.md complete — all 10 logical files listed with `PRESENT` or `OMITTED` and concrete reasons
 - [ ] spec-dod.md filled and all items PASS or NA with concrete justification
-- [ ] spec-dod.md Spec Agent sign-off row completed; Coordinator row is reserved for Coordinator Planning Preflight before `/plan`
+- [ ] spec-dod.md Spec Agent sign-off row completed; Coordinator row is reserved for Coordinator Planning Preflight before `/architect`
 - [ ] If `spec_mode` is `brownfield`, `reverse_spec`, or `migration`, brownfield/reverse-spec evidence paths are recorded in `spec-manifest.md`
 
 **Gate result:** PASS / FAIL — <summary if FAIL>

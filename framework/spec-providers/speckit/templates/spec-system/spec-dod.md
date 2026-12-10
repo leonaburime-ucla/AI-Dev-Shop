@@ -29,7 +29,7 @@
 - **The spec is NOT ready for Software Architect dispatch until all items are PASS or NA.**
 - **The Sign-Off Block is mandatory.** Blank Spec Agent sign-off blocks Spec
   handoff. Blank Coordinator sign-off blocks Coordinator Planning Preflight and
-  `/plan`.
+  `/architect`.
 - If an item cannot be brought to PASS after two revision attempts, escalate to human with the specific blocking item and the reason it cannot pass.
 
 ---

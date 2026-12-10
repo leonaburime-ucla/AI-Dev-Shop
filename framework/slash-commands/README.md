@@ -15,9 +15,9 @@ If the user types a command not in this table, say so and list available command
 | Command | File | Purpose |
 |---------|------|---------|
 | `/spec` | spec.md | Start a new feature spec |
-| `/plan` | plan.md | Architecture planning / Software Architect dispatch |
+| `/architect` | architect.md | Architecture planning / Software Architect dispatch |
 | `/blueprint` | blueprint.md | Macro-level system design before detailed specs |
-| `/tasks` | tasks.md | Generate task list for an approved feature |
+| `/breakdown` | breakdown.md | Generate task list for an approved feature |
 | `/implement` | implement.md | Dispatch the implementation sequence |
 | `/code-inspection` | code-inspection.md | Dispatch the code-inspection pipeline |
 | `/clarify` | clarify.md | Clarification pass on the active feature spec |
@@ -28,6 +28,8 @@ If the user types a command not in this table, say so and list available command
 | `/agent <name>` | agent.md | Enter Agent Direct Mode with a named agent |
 | `/handoff` | handoff.md | Produce a handoff artifact for session continuity |
 | `/reverse-spec` | reverse-spec.md | Extract a spec from existing code |
+
+`/architect` was formerly `/plan` and `/breakdown` was formerly `/tasks`; both were renamed to avoid clashing with Claude Code built-ins.
 
 ## Project-Specific Commands
 

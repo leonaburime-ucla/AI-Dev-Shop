@@ -226,7 +226,7 @@ def main() -> int:
         print("FIX:")
         print(
             "  Repair the change folder, rerun this validator, and do not hand off "
-            "to `/plan` until it exits cleanly."
+            "to `/architect` until it exits cleanly."
         )
         return 1
 

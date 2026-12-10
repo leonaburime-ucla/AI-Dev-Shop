@@ -28,7 +28,7 @@ The others are conditional and must either exist or be marked `OMITTED` with a c
 
 ## Authoring Rule
 
-Do not hand off a spec package to `/plan` until:
+Do not hand off a spec package to `/architect` until:
 
 1. `spec-dod.md` is PASS or NA throughout.
 2. Zero `[NEEDS CLARIFICATION]` markers remain.
@@ -37,7 +37,7 @@ Do not hand off a spec package to `/plan` until:
 5. `feature.spec.md` has a valid canonical content hash.
 6. `spec-dod.md` has a completed Spec Agent sign-off row. The Coordinator
    sign-off row is completed or replaced during Coordinator Planning Preflight
-   before `/plan`.
+   before `/architect`.
 
 ## Validator
 

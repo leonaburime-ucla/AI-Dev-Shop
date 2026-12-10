@@ -154,7 +154,7 @@ Existing Speckit-oriented compatibility fields such as `spec_path` remain valid 
 ## Consumer Rules
 
 Coordinator:
-- resolve the active provider before `/spec`, `/clarify`, `/plan`, resume validation, manual Software Architect dispatch, or artifact gate checks
+- resolve the active provider before `/spec`, `/clarify`, `/architect`, resume validation, manual Software Architect dispatch, or artifact gate checks
 - do not assume `feature.spec.md`, `PRD.md`, `proposal.md`, or any other filename unless the active provider says so
 - refuse activation claims that are stronger than the provider file's `repo_validation`
 - run the Coordinator Planning Preflight before Software Architect dispatch; do not treat provider readiness as a substitute for Red-Team, human approval, blueprint approval, or brownfield evidence checks

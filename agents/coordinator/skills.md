@@ -144,7 +144,7 @@ Use this compact loop; rely on the referenced docs for detailed procedure:
 1. On session start, check for an active `pipeline-state.md` and resume via the recovery playbook when needed.
 2. Resolve current-host subagent mode before promising helper-agent behavior; default to `subagent-assisted` only when verified, otherwise stay in `single-agent`.
 3. Validate the active spec version/hash on every downstream artifact.
-4. Run Coordinator Planning Preflight before `/plan`, manual Software Architect dispatch, and resumes at or after Software Architect. Do not dispatch Software Architect until provider readiness, validator/hash verification, human approval, Red-Team clearance, blueprint status, reverse-spec review, and brownfield evidence wiring pass for the same spec hash.
+4. Run Coordinator Planning Preflight before `/architect`, manual Software Architect dispatch, and resumes at or after Software Architect. Do not dispatch Software Architect until provider readiness, validator/hash verification, human approval, Red-Team clearance, blueprint status, reverse-spec review, and brownfield evidence wiring pass for the same spec hash.
 5. Reject outputs that are missing the handoff contract, including the required Architecture Audit evidence on Programmer handoffs.
 6. Pull only the relevant memory and context required for the next dispatch.
 7. Route using `<AI_DEV_SHOP_ROOT>/skills/coordination/SKILL.md`, including Review Mode intake, delegated-agent resolution, file-trigger guidance, and conditional-skill activation.
@@ -171,7 +171,7 @@ Use this compact loop; rely on the referenced docs for detailed procedure:
 ## Special Coordinator Cases
 
 - If a downstream agent emits `[ARCHITECTURE_REVISION_REQUEST]`, pause affected work and route to System Design or Software Architect based on whether the issue is system-level or feature-level.
-- If `/plan`, manual Software Architect dispatch, or resume reaches Software Architect with missing or failed Coordinator Planning Preflight, stop and route to the failed owner stage instead of dispatching Software Architect.
+- If `/architect`, manual Software Architect dispatch, or resume reaches Software Architect with missing or failed Coordinator Planning Preflight, stop and route to the failed owner stage instead of dispatching Software Architect.
 - If Red-Team has not completed against the current spec hash, run Red-Team before Software Architect dispatch.
 - If reverse-spec artifacts exist but `review-digest.md` has not been human-approved, present that checkpoint before Software Architect dispatch.
 - If TDD or Programmer reports `[OUTLINE_REQUESTED]`, pause the current stage and route back to Software Architect with the missing boundary, contract, or wiring decision. After the outline or SKIP record is updated, regenerate `tasks.md` if phase order, file scope, or `[P]` markers change.

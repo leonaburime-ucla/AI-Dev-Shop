@@ -36,6 +36,7 @@ These validators are the first mechanical enforcement layer for this repo.
   - fails (VIOLATION) only on divergence (stale content); MISSING (opt-in / not installed) and EXTRA copies are informational notes, not failures
   - project-scoped `gstack-*` commands are opt-in (`--include-project`); a MISSING one is never a failure
   - FIX telemetry points at `install-slash-commands.sh --install --overwrite`
+  - also fails (VIOLATION) when a source command name appears in `framework/slash-commands/claude-code-builtins.txt` (it would shadow a Claude Code built-in; the installer refuses it as CLASH), or when that list is missing or empty (fail closed)
 - `validate_swarm_model_identity_guard.py`
   - enforces one home per rule for `Model Identity Disclosure` (`skills/swarm-consensus/SKILL.md`)
     and the `Model Memory Map` (`skills/llm-operations/references/peer-llm-dispatch.md`)
@@ -167,7 +168,7 @@ Provider-local validator:
 - `framework/spec-providers/speckit/validators/validate_spec_package.py`
   - validates the strict Speckit compatibility package
   - checks required files, unresolved clarification markers, manifest integrity, traceability seeding, and DoD completion
-  - intended as a targeted pre-handoff validator before `/plan`, not as a repo-wide `run-all.sh` check
+  - intended as a targeted pre-handoff validator before `/architect`, not as a repo-wide `run-all.sh` check
 
 Validate a seeded eval suite before using it as benchmark evidence:
 

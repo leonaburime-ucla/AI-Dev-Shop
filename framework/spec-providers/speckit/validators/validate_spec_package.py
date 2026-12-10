@@ -526,7 +526,7 @@ def main() -> int:
         for error in errors:
             print(f"  - {error}")
         print("FIX:")
-        print("  Repair the spec package, rerun this validator, and do not hand off to `/plan` until it exits cleanly.")
+        print("  Repair the spec package, rerun this validator, and do not hand off to `/architect` until it exits cleanly.")
         return 1
 
     print("PASS: strict Speckit package passed mechanical validation.")

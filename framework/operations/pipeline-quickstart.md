@@ -70,8 +70,8 @@ On hosts that only support Option B, the framework still uses staged routing, bu
 | `/blueprint` | System Design Agent | system-blueprint.md with macro boundaries and spec decomposition plan |
 | `/spec` | Spec Agent | spec package, [NEEDS CLARIFICATION] resolved |
 | `/clarify` | Spec Agent | structured questions for unresolved markers |
-| `/plan` | Coordinator Planning Preflight → Software Architect Agent | preflight result + research.md + ADR |
-| `/tasks` | Coordinator | tasks.md with [P] parallelization markers |
+| `/architect` | Coordinator Planning Preflight → Software Architect Agent | preflight result + research.md + ADR |
+| `/breakdown` | Coordinator | tasks.md with [P] parallelization markers |
 | `/implement` | TDD → Programmer | test-certification.md → implementation to convergence |
 | `/code-inspection` | Code Inspection + Security | Required/Recommended findings + security report |
 | `/consensus` | Swarm Consensus | Multi-model consensus or debate report, depending on selected mode |

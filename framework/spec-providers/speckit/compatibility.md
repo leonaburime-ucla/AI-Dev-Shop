@@ -28,7 +28,7 @@ All files below are created in the provider-owned feature spec folder. AI Dev Sh
 | `behavior.spec.md` | Conditional | Needed when ordering, precedence, or deduplication rules matter |
 | `traceability.spec.md` | Always | Must include every REQ, AC, INV, and EC id |
 | `spec-manifest.md` | Always | Package index listing present and omitted files plus stage read sets |
-| `spec-dod.md` | Always | Hard gate before `/plan` |
+| `spec-dod.md` | Always | Hard gate before `/architect` |
 
 ## Spec Package Flow
 

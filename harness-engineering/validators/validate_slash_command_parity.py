@@ -16,6 +16,13 @@ Classification (mirrors install-slash-commands.sh):
 
 Project-scoped commands (gstack-*) are opt-in via `--include-project`, so a
 MISSING project command is never a violation; a DIVERGED one still is.
+
+Built-in clash guard: a source command whose name is listed in
+`framework/slash-commands/claude-code-builtins.txt` (one name per line, `#`
+comments) is a VIOLATION — a project command shadows the Claude Code built-in of
+the same name (in a downstream project, `/code-review ultra` ran ADS's command instead of Claude
+Code's cloud review). The installer refuses those names (CLASH); this catches the
+source before anyone tries. A missing or empty list is a VIOLATION (fail closed).
 """
 
 from __future__ import annotations
@@ -26,6 +33,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[2]
 SRC_DIR = ROOT / "framework" / "slash-commands"
 DST_DIR = ROOT / ".claude" / "commands"
+BUILTINS_FILE = SRC_DIR / "claude-code-builtins.txt"
 
 # Files in the source dir that are not installable commands.
 NON_COMMAND = {"README.md"}
@@ -33,6 +41,32 @@ NON_COMMAND = {"README.md"}
 
 def is_project_scoped(name: str) -> bool:
     return name.startswith("gstack-")
+
+
+def read_name_list(path: Path) -> list[str]:
+    """First field of each line, with `#` comments and blank lines stripped."""
+    names: list[str] = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        fields = line.split("#", 1)[0].split()
+        if fields:
+            names.append(fields[0])
+    return names
+
+
+def builtin_clash_violations(sources: set[str]) -> list[str]:
+    """VIOLATION lines for source commands that reuse a Claude Code built-in name."""
+    rel = BUILTINS_FILE.relative_to(ROOT)
+    if not BUILTINS_FILE.is_file():
+        return [f"VIOLATION: missing built-in command list: {rel} (fail closed)"]
+    builtins = set(read_name_list(BUILTINS_FILE))
+    if not builtins:
+        return [f"VIOLATION: built-in command list has no names: {rel} (fail closed)"]
+    clashes = sorted(n for n in (s[: -len(".md")] for s in sources) if n in builtins)
+    if not clashes:
+        return []
+    lines = [f"VIOLATION: source slash command shadows a Claude Code built-in (listed in {rel}):"]
+    lines += [f"  - /{n} (framework/slash-commands/{n}.md) — rename it" for n in clashes]
+    return lines
 
 
 def main() -> int:
@@ -46,6 +80,7 @@ def main() -> int:
     extra: list[str] = []
 
     sources = {p.name for p in SRC_DIR.glob("*.md") if p.name not in NON_COMMAND}
+    clash_lines = builtin_clash_violations(sources)
 
     for name in sorted(sources):
         src = SRC_DIR / name
@@ -76,6 +111,11 @@ def main() -> int:
         for n in extra:
             print(f"  - {n}")
 
+    if clash_lines:
+        print()
+        for line in clash_lines:
+            print(line)
+
     if diverged:
         print()
         print("VIOLATION: STALE slash commands — installed copy differs from source:")
@@ -86,9 +126,11 @@ def main() -> int:
         print("  bash framework/operations/scripts/install-slash-commands.sh --check")
         print("  bash framework/operations/scripts/install-slash-commands.sh --install --overwrite")
         print("  (add --include-project to also refresh gstack-* project commands)")
+
+    if clash_lines or diverged:
         return 1
 
-    print("Slash-command parity validation passed (no stale installed commands).")
+    print("Slash-command parity validation passed (no stale installed commands, no built-in clashes).")
     return 0
 
 

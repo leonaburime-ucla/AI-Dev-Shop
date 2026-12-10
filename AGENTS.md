@@ -41,7 +41,7 @@ On the first user message in this repository (including greetings), before any r
 5. When Bash is available, detect the current host and resolve subagent mode with `<AI_DEV_SHOP_ROOT>/harness-engineering/validators/resolve_subagent_mode.sh`. If helper-agent support is unavailable or unverified, start in sequential single-agent mode and say so plainly.
 6. When Bash is available, ensure first-time initialization by running `bash <AI_DEV_SHOP_ROOT>/framework/operations/scripts/ads-initialization.sh` (idempotent; creates the `ADS-memory/` workspace and writes a one-time flag, then no-ops on later sessions). On Claude Code this also runs automatically via the `SessionStart` hook in `.claude/settings.json`, so it is usually already done; on Codex CLI, Gemini CLI, and other shell hosts there is no such hook, so run it here. This step never installs slash commands — that is opt-in via the `slash-commands-setup` reminder below.
 **slash-commands-setup** (skip if dismissed):
-Show: "Would you like to enable slash commands (`/spec`, `/plan`, `/debate`, `/consensus`, `/cowork`, and more)? Say **yes** and I'll walk you through it."
+Show: "Would you like to enable slash commands (`/spec`, `/architect`, `/debate`, `/consensus`, `/cowork`, and more)? Say **yes** and I'll walk you through it."
 If the user says yes: read the `## slash-commands-setup` section in `reminders.md`, detect the host, and follow the instructions there.
 If the user says "skip" / "don't show again" / "dismiss": append `- slash-commands-setup` to the Dismissed section in `reminders.md` and confirm: "Dismissed. Say 're-enable reminder: slash-commands-setup' anytime to bring it back."
 

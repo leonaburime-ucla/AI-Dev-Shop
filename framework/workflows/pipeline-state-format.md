@@ -204,7 +204,7 @@ planning_preflight_spec_hash: <sha256 or N/A>
 planning_preflight_failures: <summary or N/A>
 ```
 
-The Coordinator writes these fields when `/plan`, manual Software Architect dispatch, or
+The Coordinator writes these fields when `/architect`, manual Software Architect dispatch, or
 resume validation reaches the architecture boundary. `PASS` means provider
 readiness, hash verification, human approval, Red-Team clearance, blueprint
 status, reverse-spec review, and brownfield evidence wiring have all passed for

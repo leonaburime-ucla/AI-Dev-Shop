@@ -68,7 +68,7 @@ List the actual files each downstream stage must read.
 ## Brownfield / Reverse-Spec References
 
 If this feature extends an existing system, is migration-related, or was derived
-from reverse-spec extraction, this section is required before `/plan`.
+from reverse-spec extraction, this section is required before `/architect`.
 
 Rules:
 - Cite exact files, functions, APIs, tables, or report artifacts.

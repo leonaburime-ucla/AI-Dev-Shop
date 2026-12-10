@@ -243,7 +243,7 @@ Red-Team completion must be recorded in `pipeline-state.md` with:
 
 ### Coordinator Planning Preflight (hard gate before Software Architect dispatch)
 
-Run this preflight before `/plan`, manual Software Architect dispatch, and any resume
+Run this preflight before `/architect`, manual Software Architect dispatch, and any resume
 that would continue at or beyond `architect`.
 
 The Coordinator cannot dispatch or resume Software Architect until ALL of the following

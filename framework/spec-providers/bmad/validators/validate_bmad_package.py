@@ -300,7 +300,7 @@ def main() -> int:
         print("FIX:")
         print(
             "  Repair the planning package, rerun this validator, and do not hand off "
-            "to `/plan` until it exits cleanly."
+            "to `/architect` until it exits cleanly."
         )
         return 1
 

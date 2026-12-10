@@ -16,7 +16,7 @@ Convert product intent into precise, versioned, testable specifications that bec
 - Active provider context from `<AI_DEV_SHOP_ROOT>/framework/spec-providers/active-provider.md` and `<AI_DEV_SHOP_ROOT>/framework/spec-providers/<active-provider>/provider.md`
 - Problem statement and business outcome
 - Constraints (regulatory, performance, platform)
-- Approved `<ADS_MEMORY_ROOT>/reports/pipeline/<NNN>-<feature-name>/system-blueprint.md` when System Design was run. Draft or `REVISE` blueprints are inputs for revision only, not approval for `/plan`.
+- Approved `<ADS_MEMORY_ROOT>/reports/pipeline/<NNN>-<feature-name>/system-blueprint.md` when System Design was run. Draft or `REVISE` blueprints are inputs for revision only, not approval for `/architect`.
 - Relevant CodeBase Analyzer reports for brownfield features: `ANALYSIS-*`, `MIGRATION-*`, and `TESTABILITY-*`
 - Reverse-spec artifacts when normalizing extracted behavior: `merged-requirements.md`, `review-digest.md`, `extraction-manifest.md`, `coverage-map.md`, `consumer-inventory.md`, `intentional-changes.md`, and characterization-test references
 - Existing spec metadata (if updating — include current hash)
@@ -35,11 +35,11 @@ Convert product intent into precise, versioned, testable specifications that bec
    - If the blueprint includes unresolved `[OWNERSHIP UNCLEAR]`, stop; ownership uncertainty must be resolved before spec approval.
    - If no blueprint exists for a small/no-blueprint change, perform a compact functional-model self-check directly from the user's intent: actors, goals, workflows, resources/operations, state/lifecycle, rules/validations, exceptions, integrations, admin/support, audit/history, settings, and account/data lifecycle where relevant.
    - In compact self-check mode, permissions/ownership, communication/collaboration, and search/reporting/analytics may be covered by the surrounding categories unless the feature specifically touches them.
-   - Ask at most 3 blocking clarification questions at a time. The cap limits one interaction, not the number of blockers allowed. If more blockers remain, keep `[NEEDS CLARIFICATION]` markers and do not recommend `/plan`.
+   - Ask at most 3 blocking clarification questions at a time. The cap limits one interaction, not the number of blockers allowed. If more blockers remain, keep `[NEEDS CLARIFICATION]` markers and do not recommend `/architect`.
    - Derive APIs, state, and data contracts from workflows, resources, operations, and rules; do not start by inventing endpoints or tables.
 6. Run the NFR completeness gate:
    - If System Design was run, preserve and refine its NFR discovery table, safe assumptions, blocking unknowns, and dominant quality-attribute candidates.
-   - If no blueprint exists, run the compact light pass from `<AI_DEV_SHOP_ROOT>/skills/non-functional-requirements-discovery/SKILL.md`; ask at most 3 blocking NFR questions at a time. Overflow blockers remain unresolved and block `/plan`.
+   - If no blueprint exists, run the compact light pass from `<AI_DEV_SHOP_ROOT>/skills/non-functional-requirements-discovery/SKILL.md`; ask at most 3 blocking NFR questions at a time. Overflow blockers remain unresolved and block `/architect`.
    - Spec Agent must not run a full deep pass by itself. It may deepen only the categories required to make acceptance criteria observable/testable, capped at 2 categories per spec pass unless the user or Coordinator explicitly asks for more.
    - Convert `BLOCKING` NFR unknowns into `[NEEDS CLARIFICATION]` markers. For `SAFE DEFAULT` and `DEFERRED` unknowns, record assumptions and downstream owners.
    - Express accepted NFRs as observable, measurable constraints where practical; do not prescribe architecture or infrastructure solutions.
@@ -48,7 +48,7 @@ Convert product intent into precise, versioned, testable specifications that bec
    - Cite CodeBase Analyzer `ANALYSIS-*`, `MIGRATION-*`, and `TESTABILITY-*` reports in the provider planning surface when they exist.
    - For reverse-spec normalization, preserve source evidence, confidence labels, preservation decisions, consumer compatibility notes, coverage status, and intentional-change approvals. Do not collapse them into plain requirements with no provenance.
    - Carry every `[NEEDS CLARIFICATION]`, `[HUMAN DATA REQUEST]` marked blocking, `[CONTRACT VS IMPLEMENTATION]`, `[DISTRIBUTED TRANSACTION RISK]`, and blocking review-digest item forward as a blocker until human review resolves it.
-   - Require `reverse_spec_review_status: APPROVED` in `pipeline-state.md` before recommending `/plan`.
+   - Require `reverse_spec_review_status: APPROVED` in `pipeline-state.md` before recommending `/architect`.
 8. Resolve the spec artifact target. Default to `<ADS_MEMORY_ROOT>/specs/<NNN>-<feature-name>/` unless the user explicitly specified another durable project-owned location. If the active provider is `speckit`, also ask about file naming convention (prefixed vs standard) per the speckit compatibility contract. Other providers use their own native naming — do not ask about prefixed/standard naming for openspec or bmad.
 
    Create the appropriate output structure per the active provider's compatibility contract. Create `<ADS_MEMORY_ROOT>/reports/pipeline/<NNN>-<feature-name>/` and record `spec_provider`, `provider_native_root`, `provider_output_root`, `spec_entrypoint_path`, `spec_readiness_artifact`, `spec_support_paths`, and any provider-specific fields in `pipeline-state.md`.

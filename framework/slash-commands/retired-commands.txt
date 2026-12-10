@@ -1,0 +1,6 @@
+# Slash commands AI Dev Shop used to ship under another name.
+# install-slash-commands.sh treats an installed copy of a retired name as stale and
+# prunes it (see the script header). Format: <old-name> <new-name>
+code-review code-inspection
+plan architect
+tasks breakdown
