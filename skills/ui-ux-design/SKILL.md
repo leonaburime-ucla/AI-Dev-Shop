@@ -23,10 +23,12 @@ description: Use when creating frontend design systems, visual direction, compon
   typography and spacing changes, imagery/crops, and interaction risks. Do not defer
   mobile thinking until browser QA.
 - For an implemented website or web app that can be affected by responsive layout,
-  mobile navigation, forms, overlays, or sticky/fixed elements, first run the
-  browser preflight. Load and run `references/chrome-mobile-test-matrix.md` only
-  when `browser_automation = enabled`. Use Chrome/Chromium when the provider exposes
-  it; otherwise record `CHROME_NOT_VERIFIED` and provide the unresolved manual checks.
+  mobile navigation, forms, overlays, sticky/fixed elements, or short-viewport-height
+  behavior (`vh`/`dvh`/`svh` sizing, `height: 100%` chains, aspect-ratio-locked media,
+  JS height calculations), first run the browser preflight. Load and run
+  `references/chrome-mobile-test-matrix.md` only when `browser_automation = enabled`.
+  Use Chrome/Chromium when the provider exposes it; otherwise record
+  `CHROME_NOT_VERIFIED` and provide the unresolved manual checks.
 - Define foundations before screens: tokens, typography, spacing, breakpoints, layout rules, interaction baselines.
 - Define component behavior before polish: default, hover, focus, active, loading, empty, error, success, disabled.
 - After the required `references/ui-loop.md`, load only the domain references needed
@@ -39,7 +41,8 @@ description: Use when creating frontend design systems, visual direction, compon
   - `references/ui-loop.md` for the required page/screen design gate, canonical
     checklist, browser iteration loop, and verification boundary
   - `references/chrome-mobile-test-matrix.md` for the conditional browser-observed
-    phone viewport matrix and mobile interaction bug sweep
+    phone viewport matrix, mobile interaction bug sweep, and the short-viewport-height
+    desktop/laptop stretch sweep
   - `references/premium-ui.md` for routing among premium psychology, concrete visual-system heuristics, and product-UI affordance methods
   - `references/foundations.md` for the token, layout, responsive, and visual-system decision contract
   - `references/components-and-states.md` for the reusable component inventory, state matrix, and interaction specification

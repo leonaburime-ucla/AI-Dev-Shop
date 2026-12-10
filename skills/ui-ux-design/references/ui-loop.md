@@ -139,8 +139,10 @@ implementation or browser session exists:
 
 For an implemented website or web app, load `chrome-mobile-test-matrix.md` after
 browser preflight verifies `browser_automation = enabled` when the task can affect
-responsive behavior. Its named viewports and interaction paths are the required
-operational mobile pass; otherwise record `CHROME_NOT_VERIFIED` and manual checks.
+responsive behavior, including any `vh`/`dvh`/`svh` sizing, `height: 100%` chains,
+sticky/fixed positioning, aspect-ratio-locked media, or JS height calculations. Its
+named viewports and interaction paths are the required operational mobile *and*
+short-viewport-height pass; otherwise record `CHROME_NOT_VERIFIED` and manual checks.
 The general checks below do not replace the matrix when it can run.
 
 Rendered checks:
@@ -154,6 +156,9 @@ Rendered checks:
   horizontal track does not hijack vertical swipes, and pinned content fits the visible
   viewport including fixed bars. Only if a section really fights scrolling, fix it or
   give that section a phone treatment, and record why.
+- Short browser windows (reduced height at normal-to-wide desktop widths, not just
+  narrow mobile widths) do not cause any element to stretch far beyond the viewport;
+  `vh`/`dvh`/`svh` and JS-computed heights degrade or scroll instead of ballooning.
 - Where applicable, default, hover, focus, active, disabled, loading, empty, error,
   and success states are coherent and visually distinguishable.
 

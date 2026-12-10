@@ -5,6 +5,13 @@ behavior can be observed in a verified browser session. It expands the general
 mobile checks in `ui-loop.md` into a repeatable Chrome/Chromium bug sweep; it is not
 standing context for design specs, native apps, or non-rendered work.
 
+Despite the name, this file's sweep is not width-only or mobile-only. The **Required
+Viewport Matrix** below exercises narrow-width mobile breakpoints; the **Short
+Viewport Height Sweep** exercises the separate axis of reduced browser **height** at
+normal-to-wide desktop widths. Run both when applicable — a surface can pass every
+mobile-width check and still stretch or blow out at a short desktop height, and vice
+versa.
+
 This is a whole-page mobile check, not only a navigation/forms checklist. Run **Page
 And Layout** for every applicable route to verify the first-view message, hierarchy,
 content flow, typography, imagery, density, and overflow. Run the navigation, forms,
@@ -49,6 +56,42 @@ For each applicable route and viewport, hard-reload, wait for the stable rendere
 state, capture the first viewport and full-page state when useful, then interact with
 the controls rather than judging from a screenshot alone.
 
+## Short Viewport Height Sweep (Desktop, Laptop, Embedded)
+
+The mobile-width matrix above does not exercise a distinct failure class: layouts
+that break when viewport **height** shrinks at normal or wide **desktop** widths.
+This happens on real laptops with a short usable browser height (tall OS chrome,
+small screens, split-screen or tiled windows), maximized-but-short browser windows,
+and any embedded surface (iframe embed, Electron panel, in-app browser) that is
+desktop-wide but not desktop-tall. It is an easy blind spot because desktop QA
+defaults to one tall, wide window and rarely revisits the height axis.
+
+The signature defect is a `100vh`/`100dvh`/`100svh` section, a `height: 100%` chain,
+a flex or grid track with an unclamped intrinsic height, or JS that computes height
+from `window.innerHeight`, an aspect ratio, or canvas/video sizing and was only ever
+observed at a tall height. When the real height shrinks, these can invert or compound
+instead of degrading gracefully, producing an element many times taller than the
+viewport instead of one that is correctly capped or made to scroll.
+
+Run this sweep whenever the task touches `vh`/`dvh`/`svh` units, `height: 100%`
+chains, sticky/fixed positioning, aspect-ratio-locked media, or any JS that reads
+viewport or window height — and as a general regression check on any page carrying
+those patterns, even when the current task did not intend to touch them.
+
+| Profile | Viewport | Purpose |
+|---|---:|---|
+| Short narrow desktop | `900 × 700` | Smallest common desktop-class width paired with a reduced height |
+| Short laptop window | `1280 × 720` | Common real-world "maximized but not tall" laptop window |
+| Very short height | `1440 × 500` | Split-screen, tiled window manager, or embedded panel |
+| Extreme short height | `1920 × 373` | Stress case for `vh`/height-cascade blowouts |
+| Wide and short | `2560 × 600` | Ultrawide monitor with a short usable browser height |
+
+For each row, hard-reload, wait for the stable rendered state, and compare the
+rendered full-page height against the viewport height. Flag any element whose
+rendered height grows as the viewport height shrinks — that direction of growth is
+the signature of the bug, not legitimate content, and is not fixed by eyeballing a
+single tall-window screenshot.
+
 ## Checklist
 
 Record each item as `PASS`, `N/A`, or a defect with route, viewport, state, evidence,
@@ -68,6 +111,10 @@ and intended correction.
       or product detail disappears at the mobile crop.
 - [ ] Section spacing and content density remain coherent at all four widths rather
       than merely fitting inside them.
+- [ ] No section's rendered height balloons as viewport height shrinks at the Short
+      Viewport Height Sweep rows; `vh`/`dvh`/`svh` sections, `height: 100%` chains,
+      and JS-computed heights degrade or scroll instead of stretching far beyond the
+      visible viewport.
 
 ### Navigation
 
@@ -127,11 +174,15 @@ and intended correction.
 
 ## Completion Evidence
 
-Before claiming mobile verification:
+Before claiming mobile or short-viewport-height verification:
 
 1. Re-run every viewport and state affected by a fix.
 2. Re-run the desktop control viewport.
-3. Record the routes, viewport profiles, browser engine, interactive paths, defects
+3. Re-run the Short Viewport Height Sweep for any fix touching `vh`/`dvh`/`svh`
+   units, `height: 100%` chains, sticky/fixed positioning, aspect-ratio-locked
+   media, or JS height calculations — do not claim this defect class fixed from a
+   single tall-window screenshot.
+4. Record the routes, viewport profiles, browser engine, interactive paths, defects
    fixed, remaining `N/A` or device-only items, and representative screenshots.
-4. Treat any unresolved issue that blocks navigation, reading, form completion, or a
+5. Treat any unresolved issue that blocks navigation, reading, form completion, or a
    primary action as a failed mobile pass rather than a cosmetic advisory.
