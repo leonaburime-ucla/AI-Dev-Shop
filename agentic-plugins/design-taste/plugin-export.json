@@ -46,7 +46,7 @@
     "keywords": [],
     "license": "Apache-2.0",
     "name": "design-taste",
-    "version": "0.2.0"
+    "version": "0.3.0"
   },
   "preserve": [
     "CHANGELOG.md",
@@ -66,7 +66,7 @@
       "name": "impeccable",
       "path": "plugin/skills/impeccable",
       "repo": "https://github.com/pbakaus/impeccable",
-      "sha": "fd00b34ef636a3b69b82e500b18370664dc9274e"
+      "sha": "246123e2cff965b81ae1faafcacd793fb3fea470"
     },
     {
       "license": "MIT",
