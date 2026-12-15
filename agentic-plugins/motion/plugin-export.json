@@ -1,0 +1,170 @@
+{
+  "ads_agents": [],
+  "ads_skills": [],
+  "allow_cross_skill_links": true,
+  "allowed_licenses": [
+    "MIT",
+    "Apache-2.0"
+  ],
+  "budgets": {
+    "per_file_bytes": 1210000,
+    "router_bytes": 4096,
+    "total_bytes": 232000
+  },
+  "external_skills": {
+    "expo-animation": "expo-rn",
+    "kuinetic-animation": "kuinetic",
+    "ui-ux-design": "ui-ux-design"
+  },
+  "groups": [
+    {
+      "area": "Build",
+      "hint": "make a motion feel right",
+      "skills": [
+        "animate",
+        "choreograph",
+        "gestures",
+        "interrupt-ui",
+        "apple-design",
+        "pick-ui-library"
+      ]
+    },
+    {
+      "area": "Review and tune",
+      "hint": "audit, add, remove, speed up and name motion",
+      "skills": [
+        "review-animations",
+        "improve-animations",
+        "find-animation-opportunities",
+        "remove-animations",
+        "animation-performance",
+        "animation-vocabulary"
+      ]
+    }
+  ],
+  "manifest": {
+    "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+    "description": "Animate web interfaces with craft: timing, choreography, gestures, interruptibility, performance and motion review, using kUInetic first when it is present.",
+    "keywords": [
+      "animation",
+      "motion",
+      "kuinetic",
+      "css",
+      "transitions",
+      "gestures",
+      "web"
+    ],
+    "license": "Apache-2.0",
+    "name": "motion",
+    "version": "0.1.0"
+  },
+  "preserve": [
+    "CHANGELOG.md",
+    "LICENSE",
+    "NOTICE",
+    "README.md",
+    "__tests__"
+  ],
+  "router": {
+    "name": "motion",
+    "template": "router.md"
+  },
+  "upstreams": [
+    {
+      "license": "MIT",
+      "license_file": "LICENSE",
+      "name": "animate",
+      "path": "skills/animate",
+      "repo": "https://github.com/emilkowalski/skills",
+      "sha": "8191efe18fc813cc77854c0b7dc10960d18130fa"
+    },
+    {
+      "license": "MIT",
+      "license_file": "LICENSE",
+      "name": "animation-performance",
+      "path": "skills/animation-performance",
+      "repo": "https://github.com/emilkowalski/skills",
+      "sha": "8191efe18fc813cc77854c0b7dc10960d18130fa"
+    },
+    {
+      "license": "MIT",
+      "license_file": "LICENSE",
+      "name": "animation-vocabulary",
+      "path": "skills/animation-vocabulary",
+      "repo": "https://github.com/emilkowalski/skills",
+      "sha": "8191efe18fc813cc77854c0b7dc10960d18130fa"
+    },
+    {
+      "license": "MIT",
+      "license_file": "LICENSE",
+      "name": "apple-design",
+      "path": "skills/apple-design",
+      "repo": "https://github.com/emilkowalski/skills",
+      "sha": "8191efe18fc813cc77854c0b7dc10960d18130fa"
+    },
+    {
+      "license": "MIT",
+      "license_file": "LICENSE",
+      "name": "choreograph",
+      "path": "skills/choreograph",
+      "repo": "https://github.com/emilkowalski/skills",
+      "sha": "8191efe18fc813cc77854c0b7dc10960d18130fa"
+    },
+    {
+      "license": "MIT",
+      "license_file": "LICENSE",
+      "name": "find-animation-opportunities",
+      "path": "skills/find-animation-opportunities",
+      "repo": "https://github.com/emilkowalski/skills",
+      "sha": "8191efe18fc813cc77854c0b7dc10960d18130fa"
+    },
+    {
+      "license": "MIT",
+      "license_file": "LICENSE",
+      "name": "gestures",
+      "path": "skills/gestures",
+      "repo": "https://github.com/emilkowalski/skills",
+      "sha": "8191efe18fc813cc77854c0b7dc10960d18130fa"
+    },
+    {
+      "license": "MIT",
+      "license_file": "LICENSE",
+      "name": "improve-animations",
+      "path": "skills/improve-animations",
+      "repo": "https://github.com/emilkowalski/skills",
+      "sha": "8191efe18fc813cc77854c0b7dc10960d18130fa"
+    },
+    {
+      "license": "MIT",
+      "license_file": "LICENSE",
+      "name": "interrupt-ui",
+      "path": "skills/interrupt-ui",
+      "repo": "https://github.com/emilkowalski/skills",
+      "sha": "8191efe18fc813cc77854c0b7dc10960d18130fa"
+    },
+    {
+      "license": "MIT",
+      "license_file": "LICENSE",
+      "name": "pick-ui-library",
+      "path": "skills/pick-ui-library",
+      "repo": "https://github.com/emilkowalski/skills",
+      "sha": "8191efe18fc813cc77854c0b7dc10960d18130fa"
+    },
+    {
+      "license": "MIT",
+      "license_file": "LICENSE",
+      "name": "remove-animations",
+      "path": "skills/remove-animations",
+      "repo": "https://github.com/emilkowalski/skills",
+      "sha": "8191efe18fc813cc77854c0b7dc10960d18130fa"
+    },
+    {
+      "license": "MIT",
+      "license_file": "LICENSE",
+      "name": "review-animations",
+      "path": "skills/review-animations",
+      "repo": "https://github.com/emilkowalski/skills",
+      "sha": "8191efe18fc813cc77854c0b7dc10960d18130fa"
+    }
+  ]
+}

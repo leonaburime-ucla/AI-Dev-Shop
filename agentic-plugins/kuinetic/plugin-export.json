@@ -1,0 +1,59 @@
+{
+  "ads_agents": [],
+  "ads_skills": [
+    {
+      "source": "kuinetic-animation"
+    }
+  ],
+  "allow_cross_skill_links": true,
+  "allowed_licenses": [
+    "MIT",
+    "Apache-2.0"
+  ],
+  "budgets": {
+    "per_file_bytes": 1210000,
+    "router_bytes": 4096,
+    "total_bytes": 66000
+  },
+  "external_skills": {
+    "ui-ux-design": "ui-ux-design"
+  },
+  "groups": [
+    {
+      "area": "Animate with kUInetic",
+      "hint": "tool choice, motion defaults and the data-kui catalog",
+      "skills": [
+        "kuinetic-animation"
+      ]
+    }
+  ],
+  "manifest": {
+    "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+    "description": "kUInetic, the declarative data-kui web animation library: detection, setup, attribute grammar, effect names, reduced motion and opt-in tiers, with house motion defaults.",
+    "keywords": [
+      "kuinetic",
+      "animation",
+      "motion",
+      "data-kui",
+      "scroll",
+      "reveal",
+      "transition",
+      "lightbox"
+    ],
+    "license": "Apache-2.0",
+    "name": "kuinetic",
+    "version": "0.2.0"
+  },
+  "preserve": [
+    "CHANGELOG.md",
+    "LICENSE",
+    "NOTICE",
+    "README.md",
+    "__tests__"
+  ],
+  "router": {
+    "name": "kuinetic",
+    "template": "router.md"
+  },
+  "upstreams": []
+}

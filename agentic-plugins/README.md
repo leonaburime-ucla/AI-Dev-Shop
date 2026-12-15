@@ -14,6 +14,8 @@ routing groups and budgets, and a `router.md` template with one
 | database | Relational data, PostgreSQL and Supabase application engineering |
 | operations | Delivery, infrastructure, telemetry, incidents and recovery |
 | ai-engineering | Retrieval, agent context and tools, evaluation, and production model controls |
+| kuinetic | Web animation with the kUInetic `data-kui` library, plus the house motion defaults |
+| motion | Animation craft: timing, choreography, gestures, interruption, performance and motion review |
 
 ## Build, check or review pins
 
