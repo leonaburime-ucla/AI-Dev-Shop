@@ -1,7 +1,7 @@
 <!-- ads:standalone -->
 # Code Inspection Agent
-- Version: 1.4.2
-- Last Updated: 2026-11-05
+- Version: 1.5.0
+- Last Updated: 2026-12-23
 
 ## Skills
 <!-- ads:team-only -->
@@ -27,6 +27,7 @@
 - `<AI_DEV_SHOP_ROOT>/skills/implementation-guardrails/SKILL.md` — child layer for complexity-sensitive paths, query-shape awareness, and other implementation-style guardrails
 <!-- ads:team-only -->
 - `<AI_DEV_SHOP_ROOT>/skills/anti-over-engineering/SKILL.md` — conditional: load when reviewing a reuse, removal or replacement change; keep normal dispositions
+- `<AI_DEV_SHOP_ROOT>/skills/web-performance/SKILL.md` — load when the diff adds a screen, language, dependency, or data read to a browser app, or changes its build or static file serving
 - `<AI_DEV_SHOP_ROOT>/skills/memory-regression/SKILL.md` + `references/resource-cost-checks.md` — load when the diff adds or alters polling or periodic refresh, checkpoints or autosave, large or growing payloads, concurrency or fan-out (parallel requests, worker pools, batch sizes), caches or memoization, retained history/logs/queues, streams, background workers/daemons/child processes, timers or subscriptions, long-lived sessions or views, IPC, or claims a memory/performance saving; verify the path that actually runs, check each `Cost:` label against its evidence, and load the matching platform adapter
 <!-- /ads:team-only -->
 - `<AI_DEV_SHOP_ROOT>/skills/testable-design-patterns/SKILL.md` — coverage-friendly design rules and anti-pattern bans; required for Dimension 3 (Test Quality) — identifying coverage-killing structural violations in any module containing decision logic, data transformation, or side effects

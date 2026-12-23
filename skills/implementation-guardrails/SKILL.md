@@ -1,8 +1,8 @@
 ---
 standalone: true
 name: implementation-guardrails
-version: 1.4.1
-last_updated: 2026-10-07
+version: 1.5.0
+last_updated: 2026-12-23
 description: Use when implementing or reviewing backend/general code so complexity, scaling, and maintainability guardrails stay consistent: scaling sanity checks, selective complexity comments, query-shape awareness, the reuse-before-write decision, one-source-of-truth rules, and readable call-site defaults.
 ---
 
@@ -38,6 +38,10 @@ Start here, then load only the reference you need:
 5. Avoid boolean flag parameters when an enum, options object, or named variant would make the call site clearer.
 6. Prefer descriptive names and flow over clever compactness on non-trivial paths.
 7. If performance or framework constraints force a non-obvious tradeoff, leave the reason near the code.
+8. Load, ask, and store only what is needed, and decide it while writing, not after a complaint:
+   - **Load:** code, language packs, and large libraries used by one screen load when that screen first needs them, not at startup. A growing startup bundle needs a stated reason.
+   - **Ask:** declare each read once and share its answer between the callers. State how fresh it must be (live, until edited, or rarely changes). "Always fetch again", caching turned off, and polling need a written reason.
+   - **Store:** periodic work that finds nothing changed writes nothing. A new table, log, or folder that grows ships with its limit or cleanup, or a written reason why it must keep everything.
 
 ## Before You Write
 
@@ -84,6 +88,9 @@ When this skill is active during review, look for:
 - duplicated rules or lookup tables that should have one source of truth
 - new or materially changed behavior that parallels an existing owner (Before You Write; the review procedure is Code Inspection's Dimension 4)
 - clever compactness that obscures cost or intent
+- a startup entry point that imports every screen, every language, or a library only one screen uses
+- the same data fetched by several components, or a cache turned off with no reason
+- a poll or worker that writes a history row on every tick, or stored data with no limit or cleanup
 
 ## Output Expectations
 
