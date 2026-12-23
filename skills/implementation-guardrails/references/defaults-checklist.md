@@ -25,6 +25,9 @@ These are the implementation defaults this skill expects after `coding-foundatio
 7. **Document non-obvious tradeoffs**
    If a hot path, framework constraint, or batching choice drove the shape, note that reason near the code.
 
+8. **Load, ask, and store only what is needed**
+   Load on first use, share one answer per read with a stated freshness, and give everything that grows a limit or cleanup.
+
 ## Review Signals
 
 Treat these as useful review prompts, not as automatic blockers in every case:
@@ -35,3 +38,6 @@ Treat these as useful review prompts, not as automatic blockers in every case:
 - boolean flags that make call sites ambiguous
 - clever compactness that obscures intent
 - a non-obvious performance tradeoff with no local explanation
+- startup code that imports every screen or language
+- repeated fetches of the same data, or a cache turned off with no reason
+- idle ticks that write, or stored data with no limit or cleanup

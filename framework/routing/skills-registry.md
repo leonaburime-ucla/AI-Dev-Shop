@@ -1,7 +1,7 @@
 ---
 name: skills-registry
 version: 1.2.36
-last_updated: 2026-10-07
+last_updated: 2026-12-23
 description: Maps every shared skill to the agents that use it. Reference when dispatching agents or updating skills.
 ---
 
@@ -131,7 +131,7 @@ All agents draw from `<AI_DEV_SHOP_ROOT>/skills/`. Do not duplicate skill conten
 | `skills/gstack-release/SKILL.md` | Manual/user-invoked via `/gstack-release`; Coordinator and Skills Librarian discovery only; not wired into the default pipeline |
 | `skills/security-review/SKILL.md` | Software Architect (design-time threat surface only), Security, Code Inspection, DevOps |
 | `skills/performance-engineering/SKILL.md` | TestRunner Agent, Software Architect |
-| `skills/web-performance/SKILL.md` | No pipeline agent; shipped in the `react` agentic plugin (browser performance: Core Web Vitals, asset budgets, caching, route splitting, React rendering) |
+| `skills/web-performance/SKILL.md` | Programmer, Code Inspection Agent (conditional: browser-app screens, languages, dependencies, reads, build or static serving); also shipped in the `react` agentic plugin (browser performance: Core Web Vitals, asset budgets, caching, route splitting, React rendering) |
 | `skills/orc-bash-foundations/SKILL.md` | No pipeline agent; shipped in the `software-engineering` agentic plugin as the portable Orc-BASH slot (decide whether a feature benefits from the orchestration / business logic / API / state / hooks split) |
 | `skills/memory-regression/SKILL.md` | QA/E2E Agent, TestRunner Agent, Programmer, Software Architect, Code Inspection Agent (conditional memory/resource leak prevention and bounded-growth verification; Software Architect, Programmer, and Code Inspection also load `references/resource-cost-checks.md` for design/implementation/review-time resource-cost checks and the `Cost:` line when a change touches recurring work, retention, or lifecycles, plus the matching `references/adapters/*.md`) |
 | `skills/api-contracts/SKILL.md` | Spec Agent, Code Inspection Agent, Docs Agent |
