@@ -14,7 +14,7 @@ Owned elsewhere, not restated here:
 ## 1. Calculate the recurring work
 
 - Write the cost as frequency × payload size × copies or scans per run × concurrent consumers, plus the bytes kept afterwards.
-- Count reads, serialization, query parameters, writes, and scanning CPU as separate costs. A poll that finds nothing changed still pays for its read and its scan.
+- Count reads, serialization, query parameters, writes, and scanning CPU as separate costs. A poll that finds nothing changed still pays for its read and its scan. It must not also write: no history, audit, or "ok" row for an idle tick.
 - Saving a full snapshot of a growing record on every tick is quadratic in total: the n-th save rewrites everything saved before it. Prefer appends or deltas (check 3).
 - When a stream is processed in chunks, the bytes carried between chunks and the overflow behavior both need a limit.
 - Redact or sanitize data before it is retained or delivered, not afterwards.

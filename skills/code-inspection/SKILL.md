@@ -1,8 +1,8 @@
 ---
 standalone: true
 name: code-inspection
-version: 1.2.2
-last_updated: 2026-10-07
+version: 1.3.0
+last_updated: 2026-12-23
 description: Use when reviewing code for spec alignment, architecture violations, test quality, security surface, and non-behavioral improvement opportunities.
 ---
 
@@ -98,6 +98,9 @@ Evaluate every change across all dimensions. Do not skip any.
 - Are external calls timeout-protected?
 - Are error paths logged with enough context to diagnose production failures?
 - Are there missing database indexes for new query patterns?
+- Does the change add code, languages, or libraries to startup that only one screen needs?
+- Is the same data fetched more than once, or a cache turned off, without a stated reason?
+- Does stored data that grows have a limit or cleanup, and does an idle poll or worker write nothing?
 
 ### 7. Function Quality Assessment
 - Did every new or materially changed logic-bearing function receive the required assessment from `function-quality-assessment`?

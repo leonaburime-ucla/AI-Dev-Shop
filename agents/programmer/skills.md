@@ -1,7 +1,7 @@
 <!-- ads:standalone -->
 # Programmer Agent
-- Version: 1.7.5
-- Last Updated: 2026-11-05
+- Version: 1.8.0
+- Last Updated: 2026-12-23
 
 ## Base Skills
 Base skills are the default standing context for every Programmer task.
@@ -70,6 +70,7 @@ Conditional skills are not standing context. Load only the subset explicitly act
 <!-- /ads:team-only -->
 - `<AI_DEV_SHOP_ROOT>/skills/observability-implementation/SKILL.md` — activate when the task adds or changes external I/O, telemetry, or instrumentation points
 <!-- ads:team-only -->
+- `<AI_DEV_SHOP_ROOT>/skills/web-performance/SKILL.md` — activate when the change adds a screen, language, dependency, or data read to a browser app, changes its build or static file serving, or addresses a slow page
 - `<AI_DEV_SHOP_ROOT>/skills/memory-regression/SKILL.md` + `references/resource-cost-checks.md` — activate when the change adds or alters polling or periodic refresh, checkpoints or autosave, large or growing payloads, concurrency or fan-out (parallel requests, worker pools, batch sizes), caches or memoization, retained history/logs/queues, streams, background workers/daemons/child processes, timers or subscriptions, long-lived sessions or views, IPC, or claims a memory/performance saving; implement the bounds, report the cost, and load the matching platform adapter
 <!-- /ads:team-only -->
 - `<AI_DEV_SHOP_ROOT>/skills/change-management/SKILL.md` — activate when implementation includes phased rollout, compatibility windows, or dual writes
